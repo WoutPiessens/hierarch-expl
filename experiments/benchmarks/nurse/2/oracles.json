@@ -1,0 +1,543 @@
+[
+ {
+  "seed": 0,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day1",
+   "cover week0 day4",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day8",
+   "shift_off nurseC week1 day12",
+   "shift_off nurseH week0 day3",
+   "shift_on nurseA week0 day2",
+   "shift_on nurseB week0 day1",
+   "shift_on nurseH week1 day10"
+  ],
+  "M": [
+   "cover week0 day4",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day8",
+   "shift_off nurseC week1 day12"
+  ]
+ },
+ {
+  "seed": 1,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day3",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day8",
+   "shift_off nurseC week1 day12",
+   "shift_on nurseB week0 day1",
+   "shift_on nurseB week0 day3",
+   "shift_on nurseB week0 day4",
+   "shift_on nurseF week0 day1",
+   "shift_on nurseH week1 day9"
+  ],
+  "M": [
+   "cover week0 day3",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day8",
+   "shift_off nurseC week1 day12"
+  ]
+ },
+ {
+  "seed": 2,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day3",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day7",
+   "cover week1 day8",
+   "cover week1 day9",
+   "shift_on nurseB week0 day0",
+   "shift_on nurseB week0 day1",
+   "shift_on nurseC week0 day1",
+   "shift_on nurseF week0 day0"
+  ],
+  "M": [
+   "cover week0 day3",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day7",
+   "cover week1 day8"
+  ]
+ },
+ {
+  "seed": 3,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day0",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day12",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day3",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseD week1 day9",
+   "shift_on nurseF week0 day0",
+   "shift_on nurseH week1 day13"
+  ],
+  "M": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "shift_off nurseF week1 day8",
+   "shift_on nurseD week1 day9",
+   "shift_on nurseH week1 day13"
+  ]
+ },
+ {
+  "seed": 4,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day9",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day3",
+   "shift_on nurseB week0 day4",
+   "shift_on nurseC week0 day3",
+   "shift_on nurseH week1 day12",
+   "shift_on nurseH week1 day13",
+   "shift_on nurseH week1 day9"
+  ],
+  "M": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "shift_off nurseF week1 day8",
+   "shift_on nurseH week1 day12",
+   "shift_on nurseH week1 day13"
+  ]
+ },
+ {
+  "seed": 5,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day1",
+   "cover week0 day4",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day10",
+   "cover week1 day8",
+   "shift_on nurseB week0 day2",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseF week0 day1",
+   "shift_on nurseH week1 day11"
+  ],
+  "M": [
+   "cover week0 day4",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day10",
+   "cover week1 day8"
+  ]
+ },
+ {
+  "seed": 6,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day13",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseB week0 day0",
+   "shift_on nurseF week0 day0",
+   "shift_on nurseF week0 day1",
+   "shift_on nurseH week1 day13",
+   "shift_on nurseH week1 day9"
+  ],
+  "M": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseH week1 day13"
+  ]
+ },
+ {
+  "seed": 7,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day3",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day10",
+   "cover week1 day8",
+   "cover week1 day9",
+   "shift_on nurseC week0 day0",
+   "shift_on nurseC week0 day1",
+   "shift_on nurseH week1 day12",
+   "shift_on nurseH week1 day9"
+  ],
+  "M": [
+   "cover week0 day3",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day10",
+   "cover week1 day8"
+  ]
+ },
+ {
+  "seed": 8,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day13",
+   "cover week1 day8",
+   "shift_off nurseC week1 day12",
+   "shift_off nurseC week1 day13",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseA week0 day2",
+   "shift_on nurseC week0 day0"
+  ],
+  "M": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day8",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day2"
+  ]
+ },
+ {
+  "seed": 9,
+  "bin": "<=5",
+  "S": [
+   "cover week0 day2",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day10",
+   "cover week1 day11",
+   "cover week1 day7",
+   "cover week1 day8",
+   "shift_off nurseH week0 day3",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseD week1 day8"
+  ],
+  "M": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day10",
+   "cover week1 day7",
+   "cover week1 day8"
+  ]
+ },
+ {
+  "seed": 10,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day1",
+   "cover week0 day2",
+   "cover week0 day4",
+   "cover week0 day6",
+   "cover week1 day10",
+   "cover week1 day11",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day8",
+   "cover week1 day9",
+   "shift_off nurseC week1 day13",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day3",
+   "shift_on nurseB week0 day3",
+   "shift_on nurseC week0 day2",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseH week1 day12",
+   "shift_on nurseH week1 day13"
+  ],
+  "M": [
+   "cover week0 day2",
+   "cover week0 day4",
+   "cover week1 day10",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day8",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseH week1 day12",
+   "shift_on nurseH week1 day13"
+  ]
+ },
+ {
+  "seed": 11,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day11",
+   "cover week1 day8",
+   "cover week1 day9",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseB week0 day3",
+   "shift_on nurseC week0 day2",
+   "shift_on nurseC week0 day3",
+   "shift_on nurseD week1 day8",
+   "shift_on nurseH week1 day12",
+   "shift_on nurseH week1 day13"
+  ],
+  "M": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day8",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseC week0 day2",
+   "shift_on nurseC week0 day3"
+  ]
+ },
+ {
+  "seed": 12,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day8",
+   "cover week1 day9",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseA week0 day2",
+   "shift_on nurseA week0 day3",
+   "shift_on nurseB week0 day4",
+   "shift_on nurseC week0 day1",
+   "shift_on nurseC week0 day3",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseD week1 day8",
+   "shift_on nurseF week0 day1",
+   "shift_on nurseH week1 day13"
+  ],
+  "M": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day8",
+   "cover week1 day9",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseC week0 day3",
+   "shift_on nurseC week0 day4"
+  ]
+ },
+ {
+  "seed": 13,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day11",
+   "cover week1 day13",
+   "cover week1 day7",
+   "cover week1 day8",
+   "cover week1 day9",
+   "shift_off nurseC week1 day13",
+   "shift_on nurseA week0 day3",
+   "shift_on nurseB week0 day1",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseD week1 day9"
+  ],
+  "M": [
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day7",
+   "cover week1 day8",
+   "shift_on nurseA week0 day3",
+   "shift_on nurseD week1 day9"
+  ]
+ },
+ {
+  "seed": 14,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day1",
+   "cover week0 day4",
+   "cover week0 day5",
+   "cover week1 day11",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day7",
+   "shift_off nurseC week1 day13",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseA week0 day2",
+   "shift_on nurseB week0 day1",
+   "shift_on nurseB week0 day2",
+   "shift_on nurseB week0 day3",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseD week1 day8",
+   "shift_on nurseF week0 day1",
+   "shift_on nurseH week1 day10",
+   "shift_on nurseH week1 day12",
+   "shift_on nurseH week1 day13"
+  ],
+  "M": [
+   "cover week0 day4",
+   "cover week0 day5",
+   "cover week1 day11",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day7",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseH week1 day13"
+  ]
+ },
+ {
+  "seed": 15,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day0",
+   "cover week0 day1",
+   "cover week0 day2",
+   "cover week0 day4",
+   "cover week0 day5",
+   "cover week1 day11",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day7",
+   "cover week1 day9",
+   "shift_off nurseC week1 day12",
+   "shift_off nurseF week1 day8",
+   "shift_off nurseH week0 day3",
+   "shift_on nurseB week0 day1",
+   "shift_on nurseC week0 day1",
+   "shift_on nurseC week0 day3",
+   "shift_on nurseD week1 day8",
+   "shift_on nurseH week1 day10",
+   "shift_on nurseH week1 day11",
+   "shift_on nurseH week1 day13"
+  ],
+  "M": [
+   "cover week0 day0",
+   "cover week0 day4",
+   "cover week0 day5",
+   "cover week1 day11",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day9",
+   "shift_off nurseC week1 day12",
+   "shift_off nurseF week1 day8",
+   "shift_on nurseH week1 day13"
+  ]
+ },
+ {
+  "seed": 16,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day0",
+   "cover week0 day2",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day11",
+   "cover week1 day12",
+   "cover week1 day9",
+   "shift_off nurseC week1 day13",
+   "shift_off nurseF week1 day8",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseH week1 day10",
+   "shift_on nurseH week1 day13"
+  ],
+  "M": [
+   "cover week0 day0",
+   "cover week0 day2",
+   "cover week0 day5",
+   "cover week0 day6",
+   "shift_off nurseF week1 day8",
+   "shift_on nurseH week1 day13"
+  ]
+ },
+ {
+  "seed": 17,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day4",
+   "cover week0 day6",
+   "cover week1 day10",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day8",
+   "shift_off nurseC week1 day12",
+   "shift_off nurseC week1 day13",
+   "shift_off nurseH week0 day2",
+   "shift_off nurseH week0 day3",
+   "shift_on nurseA week0 day3",
+   "shift_on nurseB week0 day0",
+   "shift_on nurseC week0 day0",
+   "shift_on nurseD week1 day8",
+   "shift_on nurseF week0 day0",
+   "shift_on nurseH week1 day10"
+  ],
+  "M": [
+   "cover week0 day4",
+   "cover week1 day10",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day8",
+   "shift_off nurseH week0 day2",
+   "shift_on nurseA week0 day3",
+   "shift_on nurseC week0 day0"
+  ]
+ },
+ {
+  "seed": 18,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day2",
+   "cover week0 day5",
+   "cover week0 day6",
+   "cover week1 day11",
+   "shift_off nurseF week1 day8",
+   "shift_on nurseA week0 day2",
+   "shift_on nurseB week0 day0",
+   "shift_on nurseB week0 day2",
+   "shift_on nurseB week0 day3",
+   "shift_on nurseD week1 day8",
+   "shift_on nurseH week1 day11",
+   "shift_on nurseH week1 day13"
+  ],
+  "M": [
+   "cover week0 day2",
+   "cover week0 day5",
+   "cover week0 day6",
+   "shift_off nurseF week1 day8",
+   "shift_on nurseB week0 day0",
+   "shift_on nurseH week1 day13"
+  ]
+ },
+ {
+  "seed": 19,
+  "bin": "6-10",
+  "S": [
+   "cover week0 day0",
+   "cover week0 day2",
+   "cover week0 day6",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day7",
+   "shift_off nurseC week1 day12",
+   "shift_off nurseC week1 day13",
+   "shift_off nurseF week1 day8",
+   "shift_on nurseA week0 day2",
+   "shift_on nurseB week0 day4",
+   "shift_on nurseC week0 day1",
+   "shift_on nurseC week0 day4",
+   "shift_on nurseD week1 day8",
+   "shift_on nurseF week0 day1",
+   "shift_on nurseH week1 day12",
+   "shift_on nurseH week1 day13",
+   "shift_on nurseH week1 day9"
+  ],
+  "M": [
+   "cover week0 day0",
+   "cover week0 day6",
+   "cover week1 day12",
+   "cover week1 day13",
+   "cover week1 day7",
+   "shift_off nurseC week1 day12",
+   "shift_off nurseF week1 day8",
+   "shift_on nurseH week1 day12",
+   "shift_on nurseH week1 day13"
+  ]
+ }
+]

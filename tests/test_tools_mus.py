@@ -3,7 +3,7 @@ import pytest
 
 import cpmpy as cp
 from cpmpy.tools import mss_opt, marco, OCUSException
-from cpmpy.tools.explain import mus, mus_naive, quickxplain, quickxplain_naive, optimal_mus, optimal_mus_naive, mss, mcs, ocus, ocus_naive, mus_native
+from cpmpy.tools.explain import mus, mus_naive, quickxplain, quickxplain_naive, optimal_mus, optimal_mus_naive, mss, mcs, ocus, ocus_naive, mus_native, MARCO
 
 
 ALL = [
@@ -244,6 +244,55 @@ class TestMARCOMUS:
         mcses = list(marco(soft=model.constraints, return_mus=False))
         assert len(mcses) == 13# any combination of 3 pigeon constraints + 3 mcses with the hole constraints
 
+
+class TestMARCO:
+    """MARCO as an object: one explanation at a time, with soft constraints to keep and a time limit."""
+
+    @staticmethod
+    def php():
+        """5 pigeons, 3 holes: 5 MUSes and 13 MCSes."""
+        x = cp.boolvar(shape=(5,3), name="x")
+        return list(cp.cpm_array(x.sum(axis=1)) >= 1) + list(cp.cpm_array(x.sum(axis=0)) <= 1)
+
+    @staticmethod
+    def as_sets(found):
+        """Explanations as (kind, ids of the constraints), to compare them as sets."""
+        return [(kind, frozenset(map(id, subset))) for kind, subset in found]
+
+    def test_all_soft_mcs(self, solver):
+        # Each soft constraint conflicts with the hard one on its own: the only MCS is all of them.
+        x, y = cp.boolvar(name="x"), cp.boolvar(name="y")
+        soft = [x, x & y]
+        found = self.as_sets(marco(soft, hard=[~x], solver=solver, map_solver=solver))
+        assert sorted(kind for kind, _ in found) == ["MCS", "MUS", "MUS"]
+        assert ("MCS", frozenset(map(id, soft))) in found
+
+    def test_keep(self, solver):
+        soft = self.php()
+        everything = self.as_sets(marco(soft, solver=solver, map_solver=solver))
+        all_mcses = {s for kind, s in everything if kind == "MCS"}
+        all_muses = {s for kind, s in everything if kind == "MUS"}
+        assert (len(all_muses), len(all_mcses)) == (5, 13)
+
+        kept = soft[0]
+        m = MARCO(soft, solver=solver, map_solver=solver)
+        first = self.as_sets(iter(lambda: m.next(keep=[kept]), None))
+        rest = self.as_sets(iter(m.next, None))
+
+        # While a constraint is kept, the MCSes are those that avoid it, and the MUSes are those
+        # of the other soft constraints, with the kept one as hard.
+        assert {s for kind, s in first if kind == "MCS"} == {s for s in all_mcses if id(kept) not in s}
+        with_kept = self.as_sets(marco(soft[1:], hard=[kept], solver=solver, map_solver=solver))
+        assert {s for kind, s in first if kind == "MUS"} == {s for kind, s in with_kept if kind == "MUS"}
+        # Afterwards, the other MCSes follow, and only MUSes of the whole problem; nothing twice.
+        assert {s for kind, s in first + rest if kind == "MCS"} == all_mcses
+        assert {s for kind, s in rest if kind == "MUS"} <= all_muses
+        assert len(set(first + rest)) == len(first + rest)
+
+    def test_time_limit(self, solver):
+        m = MARCO(self.php(), solver=solver, map_solver=solver)
+        with pytest.raises(TimeoutError):
+            m.next(time_limit=0)
 
 
 class TestMSS:

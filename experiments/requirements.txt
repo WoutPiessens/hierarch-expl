@@ -1,0 +1,5 @@
+# CPMpy comes from this repository (cpmpy/ at its root), not from PyPI: install only its
+# dependencies, and Exact, the satisfiability and map solver of every run (design §8).
+-r ../requirements.txt
+exact==2.2.1
+pytest

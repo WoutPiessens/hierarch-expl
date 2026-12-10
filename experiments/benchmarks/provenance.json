@@ -1,0 +1,126 @@
+{
+  "nurse": {
+    "1": {
+      "source": "nurse1-h13",
+      "bins": {
+        "<=5": 20
+      },
+      "oracles": 20
+    },
+    "2": {
+      "source": "nurse1-h14",
+      "bins": {
+        "<=5": 10,
+        "6-10": 10
+      },
+      "oracles": 20
+    },
+    "3": {
+      "source": "nurse2-h13",
+      "bins": {
+        "6-10": 10,
+        "11-15": 10
+      },
+      "oracles": 20
+    },
+    "4": {
+      "source": "nurse2-h12",
+      "bins": {
+        "6-10": 10
+      },
+      "oracles": 10
+    },
+    "5": {
+      "source": "nurse4",
+      "bins": {
+        "11-15": 20
+      },
+      "oracles": 20
+    }
+  },
+  "thesis": {
+    "1": {
+      "source": "unsat-117-d0",
+      "bins": {
+        "<=5": 10
+      },
+      "oracles": 10
+    },
+    "2": {
+      "source": "unsat-209-d4",
+      "bins": {
+        "<=5": 20
+      },
+      "oracles": 20
+    },
+    "3": {
+      "source": "unsat-115-m1-2-3-4",
+      "bins": {
+        "6-10": 8,
+        "11-15": 2
+      },
+      "oracles": 10
+    },
+    "4": {
+      "source": "unsat-117-m0-2-3-4-5-7",
+      "bins": {
+        "6-10": 12,
+        "11-15": 8
+      },
+      "oracles": 20
+    },
+    "5": {
+      "source": "unsat-117-m0-2-3-4-5-7-9",
+      "bins": {
+        "6-10": 10,
+        "11-15": 10
+      },
+      "oracles": 20
+    },
+    "6": {
+      "source": "defense-transcript4",
+      "bins": {
+        "11-15": 10
+      },
+      "oracles": 10
+    }
+  },
+  "workforce": {
+    "1": {
+      "source": "ews-d11-o4",
+      "bins": {
+        "<=5": 20
+      },
+      "oracles": 20
+    },
+    "2": {
+      "source": "ews-d12-t90-s2",
+      "bins": {
+        "<=5": 10,
+        "6-10": 10
+      },
+      "oracles": 20
+    },
+    "3": {
+      "source": "ews-d12-t90-s1",
+      "bins": {
+        "6-10": 20
+      },
+      "oracles": 20
+    },
+    "4": {
+      "source": "ews-d12-o2",
+      "bins": {
+        "11-15": 20
+      },
+      "oracles": 20
+    },
+    "5": {
+      "source": "ews-d12-o1",
+      "bins": {
+        "11-15": 10
+      },
+      "oracles": 10
+    }
+  }
+}

@@ -17,10 +17,16 @@ List of tools
     mss
     mcs
     marco
+    hierarchical
+    hmarco
+    ihmarco
     utils
 """
 
-from .marco import marco
+from .hierarchical import ConstraintNode, Hierarchy, constraint_node_from_dict, constraint_node_to_dict
+from .hmarco import HMarco, hmarco
+from .ihmarco import IHMarco
+from .marco import MARCO, marco
 from .mcs import mcs, mcs_grow, mcs_grow_naive, mcs_opt
 from .mss import mss, mss_grow, mss_grow_naive, mss_opt
 from .mus import (
@@ -38,7 +44,15 @@ from .mus import (
 from .utils import OCUSException, make_assump_model
 
 __all__ = [
+    "ConstraintNode",
+    "HMarco",
+    "Hierarchy",
+    "IHMarco",
+    "MARCO",
     "OCUSException",
+    "constraint_node_from_dict",
+    "constraint_node_to_dict",
+    "hmarco",
     "make_assump_model",
     "marco",
     "mcs",

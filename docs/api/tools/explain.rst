@@ -10,6 +10,9 @@ Explanation tools (:mod:`cpmpy.tools.explain`)
 .. include:: ./explain/mss.rst
 .. include:: ./explain/mcs.rst
 .. include:: ./explain/marco.rst
+.. include:: ./explain/hierarchical.rst
+.. include:: ./explain/hmarco.rst
+.. include:: ./explain/ihmarco.rst
 .. include:: ./explain/utils.rst
 
 .. .. automodule:: cpmpy.tools.explain.mcs
