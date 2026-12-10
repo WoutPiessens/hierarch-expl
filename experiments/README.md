@@ -104,11 +104,48 @@ python q3_csv.py results/q3.jsonl results/suite.jsonl analysis/q3-20261208.csv
 python analysis/plots.py analysis/suite-20261208.csv analysis/q3-20261208.csv
 ```
 
+The latent-MCS runs (see below), from this folder:
+
+```
+python -m ihexp.run latent --workers 8              # 1,080 runs -> results/latent.jsonl
+python -m ihexp.run check latent                    # every latent run recorded, with counts and PAR2?
+```
+
 `check` merges the shards into `results/suite.jsonl` and checks all 810 runs. `suite_csv.py`
 checks again that every run has all its metrics, timed out or not, and writes one row per
 scenario (its docstring lists the columns). `analysis/aggregate.py` computes the tables from that
 CSV alone, with the standard library. `q3_csv.py` does the same for the Q3 replays of the suite
 (`python -m ihexp.run q3 --source results/suite.jsonl`), with one row per path.
+
+## Latent MCSes
+
+`benchmarks-latent-mcs/` holds a second set of 270 scenarios, with the same instances, slots
+(seeds) and bins. In each, the user accepts any of K = 5 target repairs, MCSes of the instance,
+and nothing else; other MCSes inside the union of the targets (*mixtures*) are not acceptable.
+The targets overlap: they lie inside one core of at most 10, 20 or 30 constraints for the bins
+≤5, 6–10 and 11–15. `sample_multi.py` sampled them (see its docstring, and
+`benchmarks-latent-mcs/provenance.json`): an MCS M of the slot's bin, a core of M and MCSes that
+swap one of M's constraints for constraints that conflict with it, and as targets M and the
+first four other MCSes in the core that are not below the bin. Only the smallest target has to
+be in the bin.
+
+The user (`ihexp/latent.py`) finds a node acceptable iff some constraint below it belongs to a
+target that is still *alive*: one that holds every relaxed constraint and none in the
+background. There are four configurations, all at δ = 1 and, but for Naive, in the cost
+setting, so that the cost of a run is its number of judgements:
+
+| Configuration | Method | The user accepts |
+|---|---|---|
+| `latent-naive` | naive MCS enumeration: one full repair at a time, nothing judged or pruned | the first target shown |
+| `latent-flat` | Flat: the user judges the listed constraints, and prunes those known to be unacceptable | a listed MCS that is a target |
+| `latent-hierarchical` | Hierarch, unchanged (IH-Marco, Full rounds, on the fly) | a final repair that is a target; otherwise she backtracks |
+| `latent-joint` | Hierarch, but committing only to a GMCS that one alive target fits | a final repair, always a target |
+
+In `latent-hierarchical`, the items of a GMCS can each be acceptable through different targets,
+so a commit can complete a mixture; the user then sees the whole repair, rejects it, and
+backtracks, which makes that commit a dead end. The record of a latent run has no `m_size`
+(null), but `target_sizes`, the sizes of the scenario's targets, and `target`, the index of the
+target it ended on (null if it did not finish).
 
 ## Every run is counted
 
@@ -205,6 +242,8 @@ One JSON object per run:
 
 - `benchmarks/`: 16 instances and their 270 scenarios (`<family>/<id>/constraints.pkl`,
   `hierarchy.json`, `oracles.json`);
+- `benchmarks-latent-mcs/`: the 270 latent-MCS scenarios (`<family>/<id>/oracles.json`), with
+  `provenance.json` and the sampler's log; `sample_multi.py` sampled them;
 - `ihexp/`: the experiments;
 - `suite.py`, `suite_csv.py`, `q3_csv.py`: the full suite, its per-scenario CSV, and the per-path
   CSV of its Q3 replays;

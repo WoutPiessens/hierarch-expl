@@ -4,8 +4,10 @@ Usage, from the folder `experiments`:
 
     python -m ihexp.run main [--out results/main.jsonl] [--workers N]
     python -m ihexp.run q3 --source OUT [--config full-cost] [--out results/q3.jsonl] [--workers N]
+    python -m ihexp.run latent [--out results/latent.jsonl] [--workers N]
     python -m ihexp.run check main [--out results/main.jsonl]
     python -m ihexp.run check q3 --source OUT [--config full-cost] [--out results/q3.jsonl]
+    python -m ihexp.run check latent [--out results/latent.jsonl]
     python -m ihexp.run check-q3 [results/q3.jsonl]
     python -m ihexp.run rerun TRACE [TRACE ...]
     python -m ihexp.run show TRACE
@@ -24,6 +26,11 @@ of this module runs Partial (`partial`), Hierarch-Premature (`full-premature`,
 `suite.py` runs it), in which δ ≥ 1 is the cost of a level of missing context and the record's
 `cost` is the cost of the user's judgements, or naive MCS enumeration (`naive`, `flat.py`), the
 worst case, in which the user makes no judgements and reads one full repair per decision.
+
+`latent` runs the four latent-MCS configurations (`latent.py`: the user accepts any of 5 target
+repairs, and nothing else) on the 270 scenarios of `benchmarks-latent-mcs/`, in the cost setting
+at δ = 1, so that the cost of a run is its number of judgements: 1,080 runs. The record of such a
+run says which target it ended on (`target`, an index into the scenario's targets).
 
 Every run executes in its own subprocess (`one KEY`), with PYTHONHASHSEED fixed. A run key
 reads `config/delta/family/instance/scenario`; a Q3 replay has the key of its source with the
@@ -116,10 +123,25 @@ CONFIGS = {
     # Naive MCS enumeration (flat.py), the worst case: one full repair at a time, nothing
     # pruned, no judgements of single constraints; δ plays no role.
     "naive": dict(method="naive"),
+    # Latent MCSes (latent.py): the user accepts any of the scenario's targets, and nothing
+    # else; scenarios from benchmarks-latent-mcs/. Naive and Flat accept a full repair only if
+    # it is a target; Hierarchical is Hierarch, with a final check of the repair (a backtrack
+    # if it is not a target); Hierarchical-joint commits only to GMCSes that one target fits.
+    "latent-naive":        dict(method="latent-naive"),
+    "latent-flat":         dict(method="latent-flat", cost=True),
+    "latent-hierarchical": dict(method="latent-hierarch", partial=False, algorithm="ih",
+                                cost=True),
+    "latent-joint":        dict(method="latent-hierarch", partial=False, algorithm="ih",
+                                cost=True, joint=True),
 }
 MAIN_CONFIGS = ("flat", "full")
 Q3_CONFIGS = ("q3-ih", "q3-h")
+LATENT_CONFIGS = ("latent-naive", "latent-flat", "latent-hierarchical", "latent-joint")
 STATUSES = ("finished", "timeout", "error", "killed", "crashed")
+
+
+def is_latent(config):
+    return CONFIGS[config]["method"].startswith("latent-")
 
 
 def make_key(config, delta, family, number, seed):
@@ -137,6 +159,16 @@ def keys_for(configs, deltas):
             for delta in deltas
             for fam, num, seed, _bin, _size in load_scenario_index()
             for config in configs]
+
+
+def latent_keys():
+    """The runs of the `latent` sweep: every latent-MCS configuration on every latent-MCS
+    scenario, at δ = 1; largest bin first, so that the slowest runs start first."""
+    from .latent import load_latent_index
+    bins = ("11-15", "6-10", "<=5")
+    index = sorted(load_latent_index(), key=lambda s: (bins.index(s[3]), s[0], s[1], s[2]))
+    return [make_key(config, 1, fam, num, seed)
+            for fam, num, seed, _bin, _sizes in index for config in LATENT_CONFIGS]
 
 
 def q3_runs(source_out, config="full-cost"):
@@ -160,20 +192,31 @@ def q3_runs(source_out, config="full-cost"):
 # -- the record of a run ----------------------------------------------------------------------
 
 _SCENARIOS = None
+_LATENT = None
 
 
 def base_record(key):
-    """The fields of a run's record that follow from its key."""
-    global _SCENARIOS
-    if _SCENARIOS is None:
-        _SCENARIOS = {(f, n, s): (b, size) for f, n, s, b, size in load_scenario_index()}
+    """The fields of a run's record that follow from its key. A latent-MCS run has no M*: its
+    `m_size` is null, `target_sizes` lists the sizes of the targets, and `target` will say
+    which target it ended on."""
+    global _SCENARIOS, _LATENT
     config, delta, family, number, seed = parse_key(key)
-    bin_, m_size = _SCENARIOS[family, number, seed]
+    if is_latent(config):
+        if _LATENT is None:
+            from .latent import load_latent_index
+            _LATENT = {(f, n, s): (b, sizes) for f, n, s, b, sizes in load_latent_index()}
+        bin_, sizes = _LATENT[family, number, seed]
+        extra = {"m_size": None, "target_sizes": sizes, "target": None}
+    else:
+        if _SCENARIOS is None:
+            _SCENARIOS = {(f, n, s): (b, size) for f, n, s, b, size in load_scenario_index()}
+        bin_, m_size = _SCENARIOS[family, number, seed]
+        extra = {"m_size": m_size}
     # All random streams of a run derive from `seed`, so every configuration and every δ sees
     # the same seeds.
     return {"key": key, "config": config, "delta": delta,
             "family": family, "instance": number, "scenario": seed,
-            "bin": bin_, "m_size": m_size, "seed": f"{family}/{number}/{seed}"}
+            "bin": bin_, **extra, "seed": f"{family}/{number}/{seed}"}
 
 
 def complete(record, status, time_limit, steps, events, *, runtime=None, user_time=None,
@@ -207,10 +250,10 @@ def complete(record, status, time_limit, steps, events, *, runtime=None, user_ti
 
 
 def make_trace(key, time_limit, status, events, source=None):
-    _config, _delta, family, number, _seed = parse_key(key)
+    config, _delta, family, number, _seed = parse_key(key)
     trace = {"key": key, "time_limit": time_limit, "status": status,
              "finished": status == "finished", "environment": environment(),
-             "data": data_fingerprint(family, number), "events": events}
+             "data": data_fingerprint(family, number, is_latent(config)), "events": events}
     if source is not None:
         trace["source"] = str(source)
     return trace
@@ -238,36 +281,42 @@ def run_one(key, time_limit=TIME_LIMIT, journal=None, source=None):
     with an exception (status "error", with the traceback under "error")."""
     from .flat import Flat, Naive
     from .hierarch import Hierarch
+    from .latent import LatentFlat, LatentHierarch, LatentNaive, load_latent_scenario
     from .replay import Replay
 
     record = base_record(key)
     config, delta, family, number, seed = parse_key(key)
     options = CONFIGS[config]
+    latent = is_latent(config)
+    # The methods that list full repairs (MCSes) rather than navigate the hierarchy.
+    flat = {"flat": Flat, "naive": Naive, "latent-flat": LatentFlat,
+            "latent-naive": LatentNaive}.get(options["method"])
     if options["method"] == "replay":
         record["source"] = None if source is None else str(source)
     method = clock = None
     error = None
     try:
         inst = load_instance(family, number)
-        scenario = inst.scenario(seed)
+        scenario = load_latent_scenario(inst, seed) if latent else inst.scenario(seed)
         if options["method"] == "replay":
             assert source is not None, "a Q3 replay needs the trace of its source"
             path = source_path(read_trace(source), inst, scenario)
         clock = Clock(time_limit)  # starts after loading: runtime is the methods' computation
-        if options["method"] in ("flat", "naive"):
-            cls = Flat if options["method"] == "flat" else Naive
-            method = cls(inst, scenario, delta, seed=record["seed"], clock=clock,
-                         journal=journal, cost=options.get("cost", False))
+        if flat is not None:
+            method = flat(inst, scenario, delta, seed=record["seed"], clock=clock,
+                          journal=journal, cost=options.get("cost", False))
         elif options["method"] == "replay":
             method = Replay(inst, scenario, path, algorithm=options["algorithm"], clock=clock,
                             journal=journal)
         else:
-            method = Hierarch(inst, scenario, delta, partial=options["partial"],
+            hierarch, extra = ((LatentHierarch, {"joint": options.get("joint", False)})
+                               if latent else (Hierarch, {}))
+            method = hierarch(inst, scenario, delta, partial=options["partial"],
                               algorithm=options["algorithm"], seed=record["seed"], clock=clock,
                               n=N, premature=options.get("premature", False), journal=journal,
                               cost=options.get("cost", False),
                               unary_share=options.get("unary_share", 0.0),
-                              forced=options.get("forced", False))
+                              forced=options.get("forced", False), **extra)
         method.run()
         status = "finished"
     except TimeoutError:
@@ -278,8 +327,10 @@ def run_one(key, time_limit=TIME_LIMIT, journal=None, source=None):
     rec = method.rec if method is not None else None
     relaxed = None
     if status == "finished":
-        relaxed = inst.hierarchy.names(method.relaxed if options["method"] in ("flat", "naive")
-                                       else method.state.relaxed)
+        final = method.relaxed if flat is not None else method.state.relaxed
+        relaxed = inst.hierarchy.names(final)
+        if latent:
+            record["target"] = scenario.targets.index(final)    # a finished run ends on one
     complete(record, status, time_limit, rec.steps if rec else [], rec.events if rec else [],
              runtime=clock.elapsed() if clock else None,
              user_time=clock.paused_total if clock else None, relaxed=relaxed, error=error)
@@ -306,14 +357,19 @@ def environment():
     return _ENVIRONMENT
 
 
-def data_fingerprint(family, number):
-    """A fingerprint of an instance's files (model, hierarchy and scenarios), so that a trace
-    also names the data it ran on. Line endings of the JSON files do not count."""
+def data_fingerprint(family, number, latent=False):
+    """A fingerprint of an instance's files (model, hierarchy and scenarios, and with `latent`
+    its latent-MCS scenarios), so that a trace also names the data it ran on. Line endings of
+    the JSON files do not count."""
     digest = hashlib.sha256()
     folder = BENCHMARKS / family / str(number)
-    for name in ("constraints.pkl", "hierarchy.json", "oracles.json"):
-        data = (folder / name).read_bytes()
-        digest.update(data if name.endswith(".pkl") else data.replace(b"\r\n", b"\n"))
+    files = [folder / name for name in ("constraints.pkl", "hierarchy.json", "oracles.json")]
+    if latent:
+        from .latent import LATENT
+        files.append(LATENT / family / str(number) / "oracles.json")
+    for path in files:
+        data = path.read_bytes()
+        digest.update(data if path.suffix == ".pkl" else data.replace(b"\r\n", b"\n"))
     return digest.hexdigest()[:16]
 
 
@@ -562,8 +618,8 @@ def rerun(trace_file):
     if old["environment"] != environment():
         print(f"  note: other versions or code than the original run: {old['environment']} "
               f"versus {environment()}")
-    _config, _delta, family, number, _seed = parse_key(old["key"])
-    if "data" in old and old["data"] != data_fingerprint(family, number):
+    config, _delta, family, number, _seed = parse_key(old["key"])
+    if "data" in old and old["data"] != data_fingerprint(family, number, is_latent(config)):
         print("  note: the instance's files differ from those of the original run")
     with tempfile.TemporaryDirectory() as tmp:
         new_file = Path(tmp) / "trace.json.gz"
@@ -621,8 +677,11 @@ def main(argv=None):
     p.add_argument("--config", default="full-cost", help="the configuration to replay")
     p.add_argument("--out", default="results/q3.jsonl")
     p.add_argument("--workers", type=int, default=1)
+    p = sub.add_parser("latent", help="the latent-MCS runs (latent.py)")
+    p.add_argument("--out", default="results/latent.jsonl")
+    p.add_argument("--workers", type=int, default=1)
     p = sub.add_parser("check", help="check that every run of a sweep has its counts and PAR2")
-    p.add_argument("sweep", choices=("main", "q3"))
+    p.add_argument("sweep", choices=("main", "q3", "latent"))
     p.add_argument("--source", help="Q3: the output file of the sweep it replays")
     p.add_argument("--config", default="full-cost", help="Q3: the configuration it replays")
     p.add_argument("--out", help="default: results/<sweep>.jsonl")
@@ -645,10 +704,13 @@ def main(argv=None):
     elif args.command == "q3":
         keys, sources = q3_runs(args.source, args.config)
         sys.exit(1 if run_many(keys, args.out, args.workers, sources=sources) else 0)
+    elif args.command == "latent":
+        sys.exit(1 if run_many(latent_keys(), args.out, args.workers) else 0)
     elif args.command == "check":
         if args.sweep == "q3" and not args.source:
             parser.error("check q3 needs --source")
         keys = (keys_for(MAIN_CONFIGS, MAIN_DELTAS) if args.sweep == "main"
+                else latent_keys() if args.sweep == "latent"
                 else q3_runs(args.source, args.config)[0])
         sys.exit(1 if check(args.out or f"results/{args.sweep}.jsonl", keys) else 0)
     elif args.command == "check-q3":

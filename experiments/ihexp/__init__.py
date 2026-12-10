@@ -23,6 +23,8 @@ each other:
 - `hierarch.py`: the hierarchical method and the Hierarch strategy;
 - `replay.py`: the Q3 replays;
 - `flat.py`: the flat baseline;
+- `latent.py`: latent MCSes, scenarios in which the user accepts any of several repairs, with
+  their user and versions of Naive, Flat and Hierarch;
 - `run.py`: the list of runs, and a command line that runs them in subprocesses.
 
 The design document behind all choices is `experiment-design.md` in the paper's repository; the

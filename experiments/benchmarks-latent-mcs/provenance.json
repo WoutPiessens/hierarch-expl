@@ -1,0 +1,23 @@
+{
+  "what": "latent-MCS scenarios: K target MCSes of the instance inside one core per slot of benchmarks/<family>/<number>/oracles.json (same instances, seeds and bins). The core is a random MCS M of the slot's bin (grown_from) plus `growths` neighbours of M, as far as they fit in core_size constraints: complements of maximal satisfiable sets grown from one random constraint c of M, then the constraints outside M, then the rest of M (MCSes that swap c for constraints that conflict with it). The targets are M and the first K - 1 other MCSes in the core that are not below the bin, smallest first",
+  "sampler": "sample_multi.py",
+  "sampler_md5": "1cec8d90a976c1e05dcd6611d5da0c85",
+  "K": 5,
+  "growths": 10,
+  "core_size": {
+    "<=5": 10,
+    "6-10": 20,
+    "11-15": 30
+  },
+  "slot_limit_s": 900,
+  "machine": "Linux, Python 3.10.12, CPMpy 1.1.1 of this repository, Exact",
+  "workers": 16,
+  "started": "2026-12-10 16:36:05 CET",
+  "finished": "2026-12-10 16:37:21 CET",
+  "filled": {
+    "<=5": "90 of 90",
+    "6-10": "90 of 90",
+    "11-15": "90 of 90"
+  },
+  "log": "sampling.log"
+}

@@ -97,9 +97,10 @@ class Hierarch:
     # -- the main loop --------------------------------------------------------------------
 
     def run(self):
-        """Run until nothing is open. Raises TimeoutError if the time limit is reached."""
+        """Run until the run is over (`_done`). Raises TimeoutError if the time limit is
+        reached."""
         self._new_round(self._enter(self.state))
-        while self.state.open:
+        while not self._done():
             self.clock.check()
             if self._take(self._screen_step):
                 continue
@@ -113,9 +114,13 @@ class Hierarch:
                 continue
             self._take(self._step_after_round)
 
-        # Every relaxed constraint is known to be acceptable, so a finished run has relaxed an
-        # MCS inside S, which is M* (design §5).
+    def _done(self):
+        """The run is over once nothing is open. Every relaxed constraint is then known to be
+        acceptable, so the run has relaxed an MCS inside S, which is M* (design §5)."""
+        if self.state.open:
+            return False
         assert self.state.relaxed == self.scenario.M, "the run finished with another repair"
+        return True
 
     def _take(self, decide):
         """Let the user decide, with the clock paused (the user answers instantly), then take
@@ -182,10 +187,7 @@ class Hierarch:
         # 2. Backtrack if a shown GMUS consists of known-unacceptable groups only: every repair
         #    left then relaxes one of them.
         if any(e.kind == MUS and all(label(g) is False for g in e.groups) for e in self.screen):
-            # Property (design §5): this needs a constraint of M* in the background, and only
-            # a commit can put one there.
-            assert self.stack and (self.h.mask_of(self.state.background) & self.scenario.M_mask), \
-                "GMUS of unacceptable groups without M* in the background"
+            self._check_gmus_backtrack()
             return self._backtrack
 
         # 3. Prune all shown known-unacceptable groups, once a shown GMCS avoids them all: that
@@ -327,6 +329,13 @@ class Hierarch:
         assertions: the strategy never reads M* or S."""
         h, m = self.h, self.scenario.M_mask
         return (h.mask_of(self.state.relaxed) & ~m) == 0 and (h.mask_of(self.state.background) & m) == 0
+
+    def _check_gmus_backtrack(self):
+        """Property (design §5) of the backtrack on a GMUS of known-unacceptable groups (screen
+        step 2): it needs a constraint of M* in the background, and only a commit can put one
+        there."""
+        assert self.stack and (self.h.mask_of(self.state.background) & self.scenario.M_mask), \
+            "GMUS of unacceptable groups without M* in the background"
 
 
 def commit_changes_something(h, st, gmcs):

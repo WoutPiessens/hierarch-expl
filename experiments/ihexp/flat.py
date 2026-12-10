@@ -60,12 +60,11 @@ class Flat:
             # The user decides with the clock paused: they answer instantly (design §8).
             with self.clock.paused():
                 listed = self._listed()
-                accepted = [m for m in listed if all(label(c) is True for c in m)]
+                accepted = [m for m in listed if self._accepts(m)]
                 bad = frozenset(c for m in listed for c in m if label(c) is False)
 
-            # 1. Accept. Only M* lies inside S, so at most one listed MCS qualifies.
+            # 1. Accept.
             if accepted:
-                assert accepted == [self.scenario.M], "accepted an MCS other than M*"
                 self.relaxed = accepted[0]
                 self._record("commit", accepted[0], listed)
                 return
@@ -92,6 +91,14 @@ class Flat:
             self.pruned = frozenset()
             self._record("restart", [], listed)
             self._new_visit()
+
+    def _accepts(self, mcs):
+        """Step 1: the user accepts a listed MCS whose constraints are all known to be
+        acceptable. Only M* lies inside S, so that is M*, and at most one listed MCS
+        qualifies."""
+        ok = all(self.user.label(c) is True for c in mcs)
+        assert not ok or mcs == self.scenario.M, "accepted an MCS other than M*"
+        return ok
 
     def _next_mcs(self):
         """A new MCS that avoids the pruned constraints, or None if there is none left."""

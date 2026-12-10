@@ -1,0 +1,1191 @@
+[
+ {
+  "seed": 0,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task28",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+   "same-allocation same-allocation.L same-allocation.L.R same-allocation.L.R.L team3f272",
+   "same-allocation same-allocation.L same-allocation.L.R same-allocation.L.R.R team480ea"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task28",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.L same-allocation.L.R same-allocation.L.R.L team3f272"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task28",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.L same-allocation.L.R same-allocation.L.R.R team480ea"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task28",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.L same-allocation.L.R same-allocation.L.R.R team480ea"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task28",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.L same-allocation.L.R same-allocation.L.R.R team480ea"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 3,
+  "seconds": 2.0
+ },
+ {
+  "seed": 1,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task12",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task81",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+   "same-allocation same-allocation.R same-allocation.R.R same-allocation.R.R.L teama9b23"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task12",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.R same-allocation.R.R same-allocation.R.R.L teama9b23"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task81"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 2,
+  "seconds": 2.6
+ },
+ {
+  "seed": 2,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task10",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task2",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task14",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task10",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task2",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task14",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task10",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task2",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task14",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 3,
+  "seconds": 1.5
+ },
+ {
+  "seed": 3,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task26",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 3,
+  "seconds": 1.7
+ },
+ {
+  "seed": 4,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task65",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task69",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task77",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task65",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task69",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task77"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task65",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task69",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task77"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 4,
+  "seconds": 1.4
+ },
+ {
+  "seed": 5,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 8,
+  "seconds": 1.4
+ },
+ {
+  "seed": 6,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 2,
+  "seconds": 1.1
+ },
+ {
+  "seed": 7,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task77",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 3,
+  "seconds": 1.1
+ },
+ {
+  "seed": 8,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task12",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task53",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+   "same-allocation same-allocation.R same-allocation.R.R same-allocation.R.R.L teama9b23"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task53",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task12",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+    "same-allocation same-allocation.R same-allocation.R.R same-allocation.R.R.L teama9b23"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task12",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+    "same-allocation same-allocation.R same-allocation.R.R same-allocation.R.R.L teama9b23"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 5,
+  "seconds": 1.4
+ },
+ {
+  "seed": 9,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 1,
+  "seconds": 0.6
+ },
+ {
+  "seed": 10,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task26",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task26",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 9,
+  "seconds": 1.8
+ },
+ {
+  "seed": 11,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task53",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task29",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task53",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.9
+ },
+ {
+  "seed": 12,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task18",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task28",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+   "same-allocation same-allocation.R same-allocation.R.L same-allocation.R.L.L team738b1"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task18",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task28",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.R same-allocation.R.L same-allocation.R.L.L team738b1"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task18",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task28",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.R same-allocation.R.L same-allocation.R.L.L team738b1"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 2,
+  "seconds": 1.0
+ },
+ {
+  "seed": 13,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task12",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+   "same-allocation same-allocation.R same-allocation.R.R same-allocation.R.R.L teama9b23"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task12",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.R same-allocation.R.R same-allocation.R.R.L teama9b23"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 1,
+  "seconds": 0.8
+ },
+ {
+  "seed": 14,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task26",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task54",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task21",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task26",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task54",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 5,
+  "seconds": 1.3
+ },
+ {
+  "seed": 15,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task17",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task12",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task7",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task9",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task17",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+   "same-allocation same-allocation.L same-allocation.L.L same-allocation.L.L.L team1394a"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task12",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.L same-allocation.L.L same-allocation.L.L.L team1394a"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task17",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task17",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task9",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task17",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task7",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task17",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.L same-allocation.L.L same-allocation.L.L.L team1394a"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 4,
+  "seconds": 0.9
+ },
+ {
+  "seed": 16,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task13",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task10",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task13",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+   "same-allocation same-allocation.L same-allocation.L.L same-allocation.L.L.L team1394a"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task8",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task13",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task10",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task13",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93",
+    "same-allocation same-allocation.L same-allocation.L.L same-allocation.L.L.L team1394a"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 1,
+  "seconds": 0.6
+ },
+ {
+  "seed": 17,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task9",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task13",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task17",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task33",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task9",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task13",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task9",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task17",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task24",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task9",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task17",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 5,
+  "seconds": 1.6
+ },
+ {
+  "seed": 18,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task81",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task22",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.L task11",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task30",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.R task73",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task81"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 1,
+  "seconds": 0.7
+ },
+ {
+  "seed": 19,
+  "bin": "<=5",
+  "grown_from": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "core": [
+   "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+   "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task34",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+   "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82",
+   "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+  ],
+  "targets": [
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.R task93"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task34",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task34",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task55",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ],
+   [
+    "is-allocated is-allocated.L is-allocated.L.L is-allocated.L.L.R task19",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task25",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task27",
+    "is-allocated is-allocated.L is-allocated.L.R is-allocated.L.R.L task34",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task56",
+    "is-allocated is-allocated.R is-allocated.R.L is-allocated.R.L.L task60",
+    "is-allocated is-allocated.R is-allocated.R.R is-allocated.R.R.L task82"
+   ]
+  ],
+  "core_unsat": true,
+  "attempts": 4,
+  "seconds": 0.9
+ }
+]

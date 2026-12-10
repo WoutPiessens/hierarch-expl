@@ -1,0 +1,436 @@
+[
+ {
+  "seed": 0,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person2 2025-09-01 09:00:00"
+  ],
+  "core": [
+   "person-unavailable Person1 2025-09-02 13:00:00",
+   "person-unavailable Person2 2025-09-01 09:00:00",
+   "person-unavailable Person2 2025-09-01 11:00:00",
+   "person-unavailable Person2 2025-09-01 15:00:00",
+   "person-unavailable Person2 2025-09-02 13:00:00",
+   "person-unavailable Person2 2025-09-04 12:00:00",
+   "person-unavailable Person2 2025-09-04 16:00:00",
+   "person-unavailable Person3 2025-09-01 15:00:00",
+   "person-unavailable Person3 2025-09-04 12:00:00",
+   "person-unavailable Person3 2025-09-04 16:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 09:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 11:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 15:00:00",
+    "person-unavailable Person3 2025-09-01 15:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-04 12:00:00",
+    "person-unavailable Person3 2025-09-04 12:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-04 16:00:00",
+    "person-unavailable Person3 2025-09-04 16:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.8
+ },
+ {
+  "seed": 1,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person2 2025-09-03 14:00:00",
+   "person-unavailable Person3 2025-09-03 14:00:00"
+  ],
+  "core": [
+   "person-unavailable Person1 2025-09-02 11:00:00",
+   "person-unavailable Person1 2025-09-05 10:00:00",
+   "person-unavailable Person2 2025-09-01 11:00:00",
+   "person-unavailable Person2 2025-09-01 13:00:00",
+   "person-unavailable Person2 2025-09-02 11:00:00",
+   "person-unavailable Person2 2025-09-03 14:00:00",
+   "person-unavailable Person2 2025-09-05 10:00:00",
+   "person-unavailable Person3 2025-09-01 13:00:00",
+   "person-unavailable Person3 2025-09-03 14:00:00",
+   "person-unavailable Person3 2025-09-05 10:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 11:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-02 11:00:00",
+    "person-unavailable Person2 2025-09-02 11:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 13:00:00",
+    "person-unavailable Person3 2025-09-01 13:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-03 14:00:00",
+    "person-unavailable Person3 2025-09-03 14:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-05 10:00:00",
+    "person-unavailable Person2 2025-09-05 10:00:00",
+    "person-unavailable Person3 2025-09-05 10:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.6
+ },
+ {
+  "seed": 2,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person1 2025-09-05 12:00:00",
+   "person-unavailable Person2 2025-09-05 12:00:00",
+   "person-unavailable Person3 2025-09-05 12:00:00"
+  ],
+  "core": [
+   "person-unavailable Person1 2025-09-05 12:00:00",
+   "person-unavailable Person2 2025-09-01 11:00:00",
+   "person-unavailable Person2 2025-09-03 11:00:00",
+   "person-unavailable Person2 2025-09-04 12:00:00",
+   "person-unavailable Person2 2025-09-04 16:00:00",
+   "person-unavailable Person2 2025-09-05 12:00:00",
+   "person-unavailable Person3 2025-09-03 11:00:00",
+   "person-unavailable Person3 2025-09-04 12:00:00",
+   "person-unavailable Person3 2025-09-04 16:00:00",
+   "person-unavailable Person3 2025-09-05 12:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 11:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-03 11:00:00",
+    "person-unavailable Person3 2025-09-03 11:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-04 12:00:00",
+    "person-unavailable Person3 2025-09-04 12:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-04 16:00:00",
+    "person-unavailable Person3 2025-09-04 16:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-05 12:00:00",
+    "person-unavailable Person2 2025-09-05 12:00:00",
+    "person-unavailable Person3 2025-09-05 12:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.4
+ },
+ {
+  "seed": 3,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person1 2025-09-02 10:00:00",
+   "person-unavailable Person2 2025-09-02 10:00:00"
+  ],
+  "core": [
+   "person-unavailable Person1 2025-09-02 10:00:00",
+   "person-unavailable Person2 2025-09-01 09:00:00",
+   "person-unavailable Person2 2025-09-01 11:00:00",
+   "person-unavailable Person2 2025-09-01 14:00:00",
+   "person-unavailable Person2 2025-09-01 16:00:00",
+   "person-unavailable Person2 2025-09-02 10:00:00",
+   "person-unavailable Person2 2025-09-03 14:00:00",
+   "person-unavailable Person3 2025-09-01 14:00:00",
+   "person-unavailable Person3 2025-09-03 14:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 09:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 11:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-02 10:00:00",
+    "person-unavailable Person2 2025-09-02 10:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 14:00:00",
+    "person-unavailable Person3 2025-09-01 14:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-03 14:00:00",
+    "person-unavailable Person3 2025-09-03 14:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.6
+ },
+ {
+  "seed": 4,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person2 2025-09-03 12:00:00",
+   "person-unavailable Person3 2025-09-03 12:00:00"
+  ],
+  "core": [
+   "person-unavailable Person2 2025-09-01 14:00:00",
+   "person-unavailable Person2 2025-09-01 16:00:00",
+   "person-unavailable Person2 2025-09-03 12:00:00",
+   "person-unavailable Person2 2025-09-03 13:00:00",
+   "person-unavailable Person2 2025-09-04 10:00:00",
+   "person-unavailable Person3 2025-09-01 14:00:00",
+   "person-unavailable Person3 2025-09-03 12:00:00",
+   "person-unavailable Person3 2025-09-03 13:00:00",
+   "person-unavailable Person3 2025-09-04 10:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 16:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 14:00:00",
+    "person-unavailable Person3 2025-09-01 14:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-03 12:00:00",
+    "person-unavailable Person3 2025-09-03 12:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-03 13:00:00",
+    "person-unavailable Person3 2025-09-03 13:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-04 10:00:00",
+    "person-unavailable Person3 2025-09-04 10:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.7
+ },
+ {
+  "seed": 5,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person1 2025-09-05 15:00:00",
+   "person-unavailable Person2 2025-09-05 15:00:00",
+   "person-unavailable Person3 2025-09-05 15:00:00"
+  ],
+  "core": [
+   "person-unavailable Person1 2025-09-02 13:00:00",
+   "person-unavailable Person1 2025-09-02 16:00:00",
+   "person-unavailable Person1 2025-09-05 15:00:00",
+   "person-unavailable Person2 2025-09-01 16:00:00",
+   "person-unavailable Person2 2025-09-02 13:00:00",
+   "person-unavailable Person2 2025-09-02 16:00:00",
+   "person-unavailable Person2 2025-09-03 15:00:00",
+   "person-unavailable Person2 2025-09-05 15:00:00",
+   "person-unavailable Person3 2025-09-03 15:00:00",
+   "person-unavailable Person3 2025-09-05 15:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 16:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-02 13:00:00",
+    "person-unavailable Person2 2025-09-02 13:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-02 16:00:00",
+    "person-unavailable Person2 2025-09-02 16:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-03 15:00:00",
+    "person-unavailable Person3 2025-09-03 15:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-05 15:00:00",
+    "person-unavailable Person2 2025-09-05 15:00:00",
+    "person-unavailable Person3 2025-09-05 15:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.8
+ },
+ {
+  "seed": 6,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person2 2025-09-01 15:00:00",
+   "person-unavailable Person3 2025-09-01 15:00:00"
+  ],
+  "core": [
+   "person-unavailable Person1 2025-09-05 13:00:00",
+   "person-unavailable Person2 2025-09-01 11:00:00",
+   "person-unavailable Person2 2025-09-01 15:00:00",
+   "person-unavailable Person2 2025-09-03 11:00:00",
+   "person-unavailable Person2 2025-09-04 15:00:00",
+   "person-unavailable Person2 2025-09-05 13:00:00",
+   "person-unavailable Person3 2025-09-01 15:00:00",
+   "person-unavailable Person3 2025-09-03 11:00:00",
+   "person-unavailable Person3 2025-09-04 15:00:00",
+   "person-unavailable Person3 2025-09-05 13:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 11:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 15:00:00",
+    "person-unavailable Person3 2025-09-01 15:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-03 11:00:00",
+    "person-unavailable Person3 2025-09-03 11:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-04 15:00:00",
+    "person-unavailable Person3 2025-09-04 15:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-05 13:00:00",
+    "person-unavailable Person2 2025-09-05 13:00:00",
+    "person-unavailable Person3 2025-09-05 13:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.7
+ },
+ {
+  "seed": 7,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person2 2025-09-01 16:00:00"
+  ],
+  "core": [
+   "person-unavailable Person1 2025-09-02 11:00:00",
+   "person-unavailable Person1 2025-09-02 13:00:00",
+   "person-unavailable Person1 2025-09-02 14:00:00",
+   "person-unavailable Person2 2025-09-01 09:00:00",
+   "person-unavailable Person2 2025-09-01 16:00:00",
+   "person-unavailable Person2 2025-09-02 11:00:00",
+   "person-unavailable Person2 2025-09-02 13:00:00",
+   "person-unavailable Person2 2025-09-02 14:00:00",
+   "person-unavailable Person2 2025-09-04 16:00:00",
+   "person-unavailable Person3 2025-09-04 16:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 09:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 16:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-02 11:00:00",
+    "person-unavailable Person2 2025-09-02 11:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-02 14:00:00",
+    "person-unavailable Person2 2025-09-02 14:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-04 16:00:00",
+    "person-unavailable Person3 2025-09-04 16:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.8
+ },
+ {
+  "seed": 8,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person2 2025-09-01 09:00:00"
+  ],
+  "core": [
+   "person-unavailable Person1 2025-09-02 11:00:00",
+   "person-unavailable Person1 2025-09-02 15:00:00",
+   "person-unavailable Person1 2025-09-02 16:00:00",
+   "person-unavailable Person2 2025-09-01 09:00:00",
+   "person-unavailable Person2 2025-09-01 16:00:00",
+   "person-unavailable Person2 2025-09-02 11:00:00",
+   "person-unavailable Person2 2025-09-02 15:00:00",
+   "person-unavailable Person2 2025-09-02 16:00:00",
+   "person-unavailable Person2 2025-09-03 12:00:00",
+   "person-unavailable Person3 2025-09-03 12:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 09:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 16:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-02 11:00:00",
+    "person-unavailable Person2 2025-09-02 11:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-02 16:00:00",
+    "person-unavailable Person2 2025-09-02 16:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-03 12:00:00",
+    "person-unavailable Person3 2025-09-03 12:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.7
+ },
+ {
+  "seed": 9,
+  "bin": "<=5",
+  "grown_from": [
+   "person-unavailable Person2 2025-09-01 16:00:00"
+  ],
+  "core": [
+   "person-unavailable Person1 2025-09-02 11:00:00",
+   "person-unavailable Person2 2025-09-01 09:00:00",
+   "person-unavailable Person2 2025-09-01 11:00:00",
+   "person-unavailable Person2 2025-09-01 16:00:00",
+   "person-unavailable Person2 2025-09-02 11:00:00",
+   "person-unavailable Person2 2025-09-04 12:00:00",
+   "person-unavailable Person2 2025-09-04 14:00:00",
+   "person-unavailable Person3 2025-09-04 12:00:00",
+   "person-unavailable Person3 2025-09-04 14:00:00"
+  ],
+  "targets": [
+   [
+    "person-unavailable Person2 2025-09-01 11:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-01 16:00:00"
+   ],
+   [
+    "person-unavailable Person1 2025-09-02 11:00:00",
+    "person-unavailable Person2 2025-09-02 11:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-04 12:00:00",
+    "person-unavailable Person3 2025-09-04 12:00:00"
+   ],
+   [
+    "person-unavailable Person2 2025-09-04 14:00:00",
+    "person-unavailable Person3 2025-09-04 14:00:00"
+   ]
+  ],
+  "core_unsat": false,
+  "attempts": 1,
+  "seconds": 0.5
+ }
+]
