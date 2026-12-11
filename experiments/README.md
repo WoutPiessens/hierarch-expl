@@ -270,6 +270,9 @@ One JSON object per run:
   checking that its columns agree with each other; the per-path CSV of the Q3 replays
   (`q3-20261208.csv`); `plots.py`, which draws the figures in `figures/` from the two CSVs (it
   needs matplotlib, which `requirements.txt` does not install); and the per-path CSV of Q3 on
-  the latent-MCS scenarios of 2026-12-11 (`latent-q3-20261211.csv`), with its scatter;
+  the latent-MCS scenarios of 2026-12-11 (`latent-q3-20261211.csv`), with its scatter; and
+  `states.py`, which draws how the constraints move between open, pruned and relaxed during one
+  latent-MCS run of Hierarch-Greedy (`latent-hierarchical`), from the states it extracts from
+  the run's trace (`states/`; figures `figures/states_*`);
 - `tests/`: tests of the experiments, run with `python -m pytest tests` from this folder (several
   minutes). The tests of the enumeration are CPMpy's: `../tests/test_tools_hierarchical.py`.
