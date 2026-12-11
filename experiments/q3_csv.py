@@ -1,5 +1,7 @@
 """The per-path CSV of the Q3 sweep (run.py q3): IH-Marco and H-Marco replaying the paths of
-the suite's hierarchical runs that finished, completing every round before each step.
+the suite's hierarchical runs that finished, completing every round before each step. Also the
+same CSV for Q3 on the latent-MCS scenarios (run.py q3 --config latent-hierarchical), the paths
+of the finished latent-hierarchical runs; their m_size is empty.
 
 One row per path, with its scenario (family, instance, scenario, bin, m_size), the runtime of
 its source run (source_runtime_s: the run that made the path, with partial screens) and its
@@ -19,6 +21,7 @@ of their sources, with the same screens for both algorithms, is checked by `run.
 
 Usage, from the experiments folder, where the records are:
     python q3_csv.py results/q3.jsonl results/suite.jsonl analysis/q3-20261208.csv
+    python q3_csv.py results/latent-q3.jsonl results/latent.jsonl analysis/latent-q3-20261211.csv
 """
 import csv
 import os
@@ -30,7 +33,8 @@ sys.path.insert(0, os.getcwd())
 from ihexp.record import STEP_TYPES  # noqa: E402
 from ihexp.run import read_records  # noqa: E402
 
-ALGORITHMS = {"q3-ih": "ih", "q3-h": "h"}
+ALGORITHMS = {"q3-ih": "ih", "q3-h": "h", "latent-q3-ih": "ih", "latent-q3-h": "h"}
+NAMES = ("ih", "h")
 
 
 def problems_of(r):
@@ -62,7 +66,7 @@ def main():
             continue
         paths.setdefault(r["source"], {})[ALGORITHMS[r["config"]]] = r
     for source, rs in sorted(paths.items()):
-        if sorted(rs) != sorted(ALGORITHMS.values()):
+        if sorted(rs) != sorted(NAMES):
             problems.append(f"{source}: replayed by {sorted(rs)} only")
     print(len(records), "records;", len(paths), "paths")
     if problems:
@@ -72,14 +76,14 @@ def main():
         sys.exit(1)
 
     cols = ["family", "instance", "scenario", "bin", "m_size", "source_runtime_s", "steps"]
-    for a in ALGORITHMS.values():
+    for a in NAMES:
         cols += [f"{a}_repaired", f"{a}_runtime_s", f"{a}_par2_s", f"{a}_steps", f"{a}_wait_median_s",
                  f"{a}_wait_max_s"]
     rows = []
     for source, rs in paths.items():
         s = sources[source]
         row = [s["family"], s["instance"], s["scenario"], s["bin"], s["m_size"], s["runtime"], len(s["steps"])]
-        for a in ALGORITHMS.values():
+        for a in NAMES:
             r = rs[a]
             waits = [step["wait"] for step in r["steps"]]
             row += [int(r["finished"]), r["runtime"], r["par2"], len(waits),

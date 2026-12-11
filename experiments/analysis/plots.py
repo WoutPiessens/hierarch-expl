@@ -18,10 +18,13 @@ Needs matplotlib, which is not in requirements.txt. Writes into analysis/figures
            Hierarch and Hierarch 50%, over all runs;
 - q3_runtimes, q3_runtimes_wait: given the Q3 CSV too (see ../q3_csv.py), the runtime of IH-Marco
            against that of H-Marco on each replayed path, per family, or coloured by IH-Marco's
-           mean wait per step. On plain white, without a title.
+           mean wait per step. On plain white, without a title;
+- latent_q3_runtimes_wait: q3_runtimes_wait for Q3 on the latent-MCS scenarios, from their
+           Q3 CSV alone (`--latent-q3`).
 
 Usage, from the experiments folder:
     python analysis/plots.py analysis/suite-20261208.csv [analysis/q3-20261208.csv]
+    python analysis/plots.py --latent-q3 analysis/latent-q3-20261211.csv
 """
 import csv
 import os
@@ -376,7 +379,7 @@ def q3_runtimes(rows, outdir):
         save(fig, outdir, "q3_runtimes", crop=True)
 
 
-def q3_runtimes_wait(rows, outdir):
+def q3_runtimes_wait(rows, outdir, name="q3_runtimes_wait"):
     """Q3: as q3_runtimes, with each path coloured by IH-Marco's mean wait per step: its runtime
     over the steps it took (for a replay that timed out, the time spent on the step it did not
     get to is included)."""
@@ -398,7 +401,7 @@ def q3_runtimes_wait(rows, outdir):
         bar.outline.set_visible(False)
         bar.set_label("IH-Marco: mean wait per step")
         fig.tight_layout()
-        save(fig, outdir, "q3_runtimes_wait", crop=True)
+        save(fig, outdir, name, crop=True)
 
 
 def flat_vs_hier(rows, outdir, value, what, name):
@@ -472,10 +475,16 @@ def commits_undone_size(rows, outdir):
 
 
 def main():
-    with open(sys.argv[1], newline="", encoding="utf-8") as f:
+    latent = sys.argv[1] == "--latent-q3"
+    src = sys.argv[2] if latent else sys.argv[1]
+    with open(src, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    outdir = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "figures")
+    outdir = os.path.join(os.path.dirname(os.path.abspath(src)), "figures")
     os.makedirs(outdir, exist_ok=True)
+    if latent:
+        q3_runtimes_wait(rows, outdir, "latent_q3_runtimes_wait")
+        print("figure written to", outdir)
+        return
     trends(rows, outdir)
     delta(rows, outdir)
     context(rows, outdir)

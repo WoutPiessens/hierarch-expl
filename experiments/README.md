@@ -159,6 +159,9 @@ Q3 on these scenarios (`latent-q3-ih`, `latent-q3-h`) replays the path of every 
 `latent-hierarchical` run with IH-Marco and with H-Marco, completing the enumeration of every
 state before each step, as Q3 does (`ihexp/replay.py`, `latent.LatentReplay`). The path ends
 with a target, and each of its backtracks undoes a commit after which no target was alive.
+Its per-path CSV (`q3_csv.py`, as for the suite) is `analysis/latent-q3-20261211.csv`, and
+`python analysis/plots.py --latent-q3 analysis/latent-q3-20261211.csv` draws its scatter
+(`analysis/figures/latent_q3_runtimes_wait`).
 
 ## Every run is counted
 
@@ -266,6 +269,7 @@ One JSON object per run:
   (`aggregates.md`); `table1.py`, which prints Table 1 of the paper from the same CSV, after
   checking that its columns agree with each other; the per-path CSV of the Q3 replays
   (`q3-20261208.csv`); `plots.py`, which draws the figures in `figures/` from the two CSVs (it
-  needs matplotlib, which `requirements.txt` does not install);
+  needs matplotlib, which `requirements.txt` does not install); and the per-path CSV of Q3 on
+  the latent-MCS scenarios of 2026-12-11 (`latent-q3-20261211.csv`), with its scatter;
 - `tests/`: tests of the experiments, run with `python -m pytest tests` from this folder (several
   minutes). The tests of the enumeration are CPMpy's: `../tests/test_tools_hierarchical.py`.
