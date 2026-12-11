@@ -43,6 +43,10 @@ class Replay(Hierarch):
                 else:
                     self._show([e], "found")
             self._replay(kind, frozenset(ids))
+        self._check_end()
+
+    def _check_end(self):
+        """A path ends with the repair of its run: M*, with nothing open."""
         assert not self.state.open and self.state.relaxed == self.scenario.M, \
             "the path does not end with M*"
 

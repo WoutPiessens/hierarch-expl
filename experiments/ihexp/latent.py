@@ -33,6 +33,9 @@ The methods:
   she knows: some alive target has a constraint in every item of the GMCS, and no other open
   item is known to hold one of its constraints (that item would go to the background). The
   relaxed constraints then always lie in one alive target, so the final check never fails.
+- `LatentReplay`: Q3 on these scenarios, the path of a finished Hierarchical run replayed with
+  IH-Marco or H-Marco, completing the enumeration of every state before each step
+  (`replay.py`).
 """
 import json
 from dataclasses import dataclass
@@ -41,6 +44,7 @@ from pathlib import Path
 from .flat import Flat, Naive
 from .hierarch import Hierarch
 from .instance import list_instances
+from .replay import Replay
 from .user import SimulatedUser
 
 # The latent-MCS scenarios, next to `benchmarks/`: <family>/<number>/oracles.json, a list of
@@ -225,3 +229,18 @@ class LatentHierarch(Hierarch):
         alive."""
         assert self.stack and not self._alive(), \
             "GMUS of unacceptable groups while a target is alive"
+
+
+class LatentReplay(Replay):
+    """Q3 on a latent-MCS path: the path of a finished Hierarchical run (`LatentHierarch`),
+    replayed with complete rounds before each step, as in `replay.py`. The path ends with a
+    target, and each of its backtracks undoes a commit after which no target was alive."""
+
+    def _target_reachable(self):
+        st = self.state
+        return alive_targets(self.scenario.target_masks, self.h.mask_of(st.relaxed),
+                             self.h.mask_of(st.background)) != 0
+
+    def _check_end(self):
+        assert not self.state.open and self.state.relaxed in self.scenario.targets, \
+            "the path does not end with a target"

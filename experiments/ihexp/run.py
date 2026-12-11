@@ -5,6 +5,8 @@ Usage, from the folder `experiments`:
     python -m ihexp.run main [--out results/main.jsonl] [--workers N]
     python -m ihexp.run q3 --source OUT [--config full-cost] [--out results/q3.jsonl] [--workers N]
     python -m ihexp.run latent [--out results/latent.jsonl] [--workers N]
+    python -m ihexp.run q3 --source results/latent.jsonl --config latent-hierarchical
+                           --out results/latent-q3.jsonl [--workers N]
     python -m ihexp.run check main [--out results/main.jsonl]
     python -m ihexp.run check q3 --source OUT [--config full-cost] [--out results/q3.jsonl]
     python -m ihexp.run check latent [--out results/latent.jsonl]
@@ -30,7 +32,9 @@ worst case, in which the user makes no judgements and reads one full repair per 
 `latent` runs the four latent-MCS configurations (`latent.py`: the user accepts any of 5 target
 repairs, and nothing else) on the 270 scenarios of `benchmarks-latent-mcs/`, in the cost setting
 at δ = 1, so that the cost of a run is its number of judgements: 1,080 runs. The record of such a
-run says which target it ended on (`target`, an index into the scenario's targets).
+run says which target it ended on (`target`, an index into the scenario's targets). With
+`--config latent-hierarchical`, `q3` replays the paths of that sweep's finished Hierarchical runs
+(`latent-q3-ih`, `latent-q3-h`; `latent.LatentReplay`), largest bin first.
 
 Every run executes in its own subprocess (`one KEY`), with PYTHONHASHSEED fixed. A run key
 reads `config/delta/family/instance/scenario`; a Q3 replay has the key of its source with the
@@ -133,10 +137,14 @@ CONFIGS = {
                                 cost=True),
     "latent-joint":        dict(method="latent-hierarch", partial=False, algorithm="ih",
                                 cost=True, joint=True),
+    # Q3 on the latent-MCS scenarios: the path of a Hierarchical run, replayed as in Q3.
+    "latent-q3-ih": dict(method="latent-replay", algorithm="ih"),
+    "latent-q3-h":  dict(method="latent-replay", algorithm="h"),
 }
 MAIN_CONFIGS = ("flat", "full")
 Q3_CONFIGS = ("q3-ih", "q3-h")
 LATENT_CONFIGS = ("latent-naive", "latent-flat", "latent-hierarchical", "latent-joint")
+LATENT_Q3_CONFIGS = ("latent-q3-ih", "latent-q3-h")
 STATUSES = ("finished", "timeout", "error", "killed", "crashed")
 
 
@@ -161,28 +169,35 @@ def keys_for(configs, deltas):
             for config in configs]
 
 
-def latent_keys():
-    """The runs of the `latent` sweep: every latent-MCS configuration on every latent-MCS
-    scenario, at δ = 1; largest bin first, so that the slowest runs start first."""
+def latent_index():
+    """The latent-MCS scenarios, largest bin first, so that the slowest runs start first."""
     from .latent import load_latent_index
     bins = ("11-15", "6-10", "<=5")
-    index = sorted(load_latent_index(), key=lambda s: (bins.index(s[3]), s[0], s[1], s[2]))
+    return sorted(load_latent_index(), key=lambda s: (bins.index(s[3]), s[0], s[1], s[2]))
+
+
+def latent_keys():
+    """The runs of the `latent` sweep: every latent-MCS configuration on every latent-MCS
+    scenario, at δ = 1."""
     return [make_key(config, 1, fam, num, seed)
-            for fam, num, seed, _bin, _sizes in index for config in LATENT_CONFIGS]
+            for fam, num, seed, _bin, _sizes in latent_index() for config in LATENT_CONFIGS]
 
 
 def q3_runs(source_out, config="full-cost"):
     """The Q3 runs: a replay with each algorithm of every finished run of `config` in the
     output file `source_out` of another sweep. Returns their keys, in a fixed order, and the
     source trace of each key, as its record names it: relative to this folder (the experiments
-    folder), where the sweeps run."""
+    folder), where the sweeps run. For a latent-MCS configuration (`latent-hierarchical`), the
+    replays are `latent-q3-ih` and `latent-q3-h`, largest bin first."""
     finished = {(r["family"], r["instance"], r["scenario"]): r
                 for r in read_records(source_out)[0].values()
                 if r["config"] == config and r["finished"]}
+    configs, index = ((LATENT_Q3_CONFIGS, latent_index()) if is_latent(config)
+                      else (Q3_CONFIGS, load_scenario_index()))
     keys, sources = [], {}
-    for fam, num, seed, _bin, _size in load_scenario_index():
+    for fam, num, seed, _bin, _size in index:
         r = finished.get((fam, num, seed))
-        for q3 in (Q3_CONFIGS if r else ()):
+        for q3 in (configs if r else ()):
             key = make_key(q3, r["delta"], fam, num, seed)
             keys.append(key)
             sources[key] = r["trace"]
@@ -263,7 +278,8 @@ def source_path(trace, inst, scenario):
     """The path (steps as (type, node ids)) in the trace of a hierarchical run on `scenario`,
     for a Q3 replay."""
     config, _delta, family, number, seed = parse_key(trace["key"])
-    assert CONFIGS[config]["method"] == "hierarch", f"not a hierarchical run: {trace['key']}"
+    assert CONFIGS[config]["method"] in ("hierarch", "latent-hierarch"), \
+        f"not a hierarchical run: {trace['key']}"
     assert (family, number, seed) == (inst.family, inst.number, scenario.seed), \
         f"the source runs another scenario: {trace['key']}"
     return [(e[1], e[2]) for e in trace["events"] if e[0] == "step"]
@@ -281,7 +297,8 @@ def run_one(key, time_limit=TIME_LIMIT, journal=None, source=None):
     with an exception (status "error", with the traceback under "error")."""
     from .flat import Flat, Naive
     from .hierarch import Hierarch
-    from .latent import LatentFlat, LatentHierarch, LatentNaive, load_latent_scenario
+    from .latent import (LatentFlat, LatentHierarch, LatentNaive, LatentReplay,
+                         load_latent_scenario)
     from .replay import Replay
 
     record = base_record(key)
@@ -291,22 +308,23 @@ def run_one(key, time_limit=TIME_LIMIT, journal=None, source=None):
     # The methods that list full repairs (MCSes) rather than navigate the hierarchy.
     flat = {"flat": Flat, "naive": Naive, "latent-flat": LatentFlat,
             "latent-naive": LatentNaive}.get(options["method"])
-    if options["method"] == "replay":
+    replay = {"replay": Replay, "latent-replay": LatentReplay}.get(options["method"])
+    if replay is not None:
         record["source"] = None if source is None else str(source)
     method = clock = None
     error = None
     try:
         inst = load_instance(family, number)
         scenario = load_latent_scenario(inst, seed) if latent else inst.scenario(seed)
-        if options["method"] == "replay":
+        if replay is not None:
             assert source is not None, "a Q3 replay needs the trace of its source"
             path = source_path(read_trace(source), inst, scenario)
         clock = Clock(time_limit)  # starts after loading: runtime is the methods' computation
         if flat is not None:
             method = flat(inst, scenario, delta, seed=record["seed"], clock=clock,
                           journal=journal, cost=options.get("cost", False))
-        elif options["method"] == "replay":
-            method = Replay(inst, scenario, path, algorithm=options["algorithm"], clock=clock,
+        elif replay is not None:
+            method = replay(inst, scenario, path, algorithm=options["algorithm"], clock=clock,
                             journal=journal)
         else:
             hierarch, extra = ((LatentHierarch, {"joint": options.get("joint", False)})
@@ -584,7 +602,8 @@ def check_q3(path):
     Returns the number of paths with a difference."""
     replays = {}
     for r in read_records(path)[0].values():
-        if r.get("config") in Q3_CONFIGS and r.get("status") in ("finished", "timeout"):
+        if (r.get("config") in Q3_CONFIGS + LATENT_Q3_CONFIGS
+                and r.get("status") in ("finished", "timeout")):
             replays.setdefault(r["source"], []).append(r)
     differences, both = [], 0
     for source, rs in sorted(replays.items()):

@@ -177,7 +177,8 @@ class TestRealScenarios(unittest.TestCase):
             # Naive (the worst case) may need thousands of MCSes on these scenarios; its own
             # test is test_naive_enumerates_without_pruning.
             results = {c: run_one(f"{c}/{delta:g}/{scenario}", time_limit=120)
-                       for c in CONFIGS if CONFIGS[c]["method"] not in ("replay", "naive")}
+                       for c in CONFIGS
+                       if CONFIGS[c]["method"] not in ("replay", "latent-replay", "naive")}
             # Q3: both algorithms replay the path of the Full run.
             with tempfile.TemporaryDirectory() as tmp:
                 source = Path(tmp) / "full.json.gz"

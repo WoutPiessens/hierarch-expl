@@ -6,7 +6,8 @@ import unittest
 import cpmpy as cp
 
 from ihexp.clock import Clock
-from ihexp.latent import LatentFlat, LatentHierarch, LatentNaive, make_latent_scenario
+from ihexp.latent import (LatentFlat, LatentHierarch, LatentNaive, LatentReplay,
+                          make_latent_scenario)
 from tests.helpers import make_instance, random_instance
 
 FOREVER = 10 ** 6
@@ -25,6 +26,18 @@ def latent_methods(inst, scenario, seed="s"):
 
 def final(run):
     return run.state.relaxed if isinstance(run, LatentHierarch) else run.relaxed
+
+
+def check_replays(test, inst, scenario, run):
+    """Q3: the path of a Hierarchical run, replayed with IH-Marco and with H-Marco, completing
+    the enumeration of every state before each step, takes the same steps to the same
+    target."""
+    path = [(e[1], e[2]) for e in run.rec.events if e[0] == "step"]
+    for algorithm in ("ih", "h"):
+        replay = LatentReplay(inst, scenario, path, algorithm=algorithm, clock=Clock(FOREVER))
+        replay.run()
+        test.assertEqual([(e[1], e[2]) for e in replay.rec.events if e[0] == "step"], path)
+        test.assertEqual(replay.state.relaxed, run.state.relaxed)
 
 
 def all_mcses(h, truth):
@@ -57,6 +70,7 @@ class TestLatent(unittest.TestCase):
         self.assertEqual(steps[:3], [("commit", ["a", "d"]), ("backtrack", ["a", "d"]),
                                      ("explore", ["G"])])
         self.assertEqual([s["type"] for s in runs["joint"].rec.steps], ["explore", "commit"])
+        check_replays(self, inst, scenario, runs["hierarchical"])
 
     def test_random_instances(self):
         """Random small instances with two or three of their MCSes as targets: every method ends
@@ -72,6 +86,8 @@ class TestLatent(unittest.TestCase):
                 with self.subTest(seed=seed, method=name):
                     run.run()
                     self.assertIn(final(run), scenario.targets)
+                    if name == "hierarchical":
+                        check_replays(self, inst, scenario, run)
 
 
 if __name__ == "__main__":

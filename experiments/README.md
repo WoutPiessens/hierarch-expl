@@ -109,6 +109,9 @@ The latent-MCS runs (see below), from this folder:
 ```
 python -m ihexp.run latent --workers 8              # 1,080 runs -> results/latent.jsonl
 python -m ihexp.run check latent                    # every latent run recorded, with counts and PAR2?
+python latent_report.py                             # the report of the latent runs, checked against their traces
+python -m ihexp.run q3 --source results/latent.jsonl --config latent-hierarchical --out results/latent-q3.jsonl --workers 4
+python -m ihexp.run check-q3 results/latent-q3.jsonl   # Q3 on the latent paths: replays true to their sources?
 ```
 
 `check` merges the shards into `results/suite.jsonl` and checks all 810 runs. `suite_csv.py`
@@ -146,6 +149,16 @@ so a commit can complete a mixture; the user then sees the whole repair, rejects
 backtracks, which makes that commit a dead end. The record of a latent run has no `m_size`
 (null), but `target_sizes`, the sizes of the scenario's targets, and `target`, the index of the
 target it ended on (null if it did not finish).
+
+`latent_report.py` reads the records and traces of the latent runs and prints the report: runs,
+PAR2 and judgements (primitive-level and group-level), explores and prunes, the targets
+reached, and the mixtures each method met. It replays every hierarchical trace and checks it
+against its record first (its docstring defines every measure).
+
+Q3 on these scenarios (`latent-q3-ih`, `latent-q3-h`) replays the path of every finished
+`latent-hierarchical` run with IH-Marco and with H-Marco, completing the enumeration of every
+state before each step, as Q3 does (`ihexp/replay.py`, `latent.LatentReplay`). The path ends
+with a target, and each of its backtracks undoes a commit after which no target was alive.
 
 ## Every run is counted
 
@@ -247,6 +260,7 @@ One JSON object per run:
 - `ihexp/`: the experiments;
 - `suite.py`, `suite_csv.py`, `q3_csv.py`: the full suite, its per-scenario CSV, and the per-path
   CSV of its Q3 replays;
+- `latent_report.py`: the report of the latent-MCS runs;
 - `analysis/`: the results of the full suite of 2026-12-08: the per-scenario CSV
   (`suite-20261208.csv`), `aggregate.py`, which computes the tables from it, and its output
   (`aggregates.md`); `table1.py`, which prints Table 1 of the paper from the same CSV, after
