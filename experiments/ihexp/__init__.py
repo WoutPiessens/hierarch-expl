@@ -1,34 +1,30 @@
 """Experiments for *Interactive Hierarchical Explanations in Constraint Solving*.
 
-A simulated user repairs an unsatisfiable constraint problem with one of three methods:
+A simulated user repairs an unsatisfiable constraint problem. She accepts any of five target
+repairs (MCSes), and nothing else. Two methods, with two strategies each:
 
-- **Flat**: MCS enumeration over the primitive constraints, with CPMpy's `MARCO` (`flat.py`);
-- **Full** and **Partial**: navigation of a constraint hierarchy with group-level explanations
-  (GMUSes and GMCSes), enumerated by IH-Marco, with the Hierarch strategy (`hierarch.py`).
-  Hierarch commits only to GMCSes that contain a primitive constraint; Hierarch-Premature,
-  which also commits to GMCSes made of groups only, is an option.
+- the **flat method**: MCS enumeration over the primitive constraints, with CPMpy's `MARCO`;
+  strategies Flat-Naive and Flat-Prune (`flat.py`);
+- the **hierarchical method**: navigation of a constraint hierarchy with group-level
+  explanations (GMUSes and GMCSes), enumerated by IH-Marco; strategies Hierarch-Greedy and
+  Hierarch-Cautious (`hierarch.py`).
 
-Two more configurations compare IH-Marco with H-Marco (question Q3): both replay the path of a
-hierarchical run, completing every round before each step.
+The replays compare IH-Marco with H-Marco: both take the path of a Hierarch-Greedy run,
+completing the enumeration of every state before each step (`replay.py`).
 
 The enumeration is CPMpy's, from this repository (`cpmpy/tools/explain`: `marco.py`,
 `hmarco.py`, `ihmarco.py`, and `hierarchical.py` for hierarchies and abstraction states). This
 package holds what is specific to the experiments, in the order in which the modules build on
 each other:
 
-- `instance.py`: benchmark instances (hard constraints and hierarchy) and scenarios (M*, S);
+- `instance.py`: benchmark instances (hard constraints and hierarchy) and scenarios (targets);
 - `clock.py`: the time limit of a run;
-- `user.py`: the simulated user, who discovers their preferences gradually;
+- `user.py`: the simulated user, who discovers her preferences gradually;
 - `record.py`: per-step records, step counts, and the trace of every event of a run;
-- `hierarch.py`: the hierarchical method and the Hierarch strategy;
-- `replay.py`: the Q3 replays;
-- `flat.py`: the flat baseline;
-- `latent.py`: latent MCSes, scenarios in which the user accepts any of several repairs, with
-  their user and versions of Naive, Flat and Hierarch;
+- `hierarch.py`: the hierarchical method;
+- `replay.py`: the replays;
+- `flat.py`: the flat method;
 - `run.py`: the list of runs, and a command line that runs them in subprocesses.
-
-The design document behind all choices is `experiment-design.md` in the paper's repository; the
-code refers to its sections as "design §n".
 """
 import sys
 from pathlib import Path

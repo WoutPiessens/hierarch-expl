@@ -1,12 +1,13 @@
-"""Latent-MCS scenarios: the user accepts any of K = 5 repairs (MCSes of the instance) and
+"""The scenarios: the user accepts any of K = 5 repairs (MCSes of the instance), the targets, and
 nothing else. The repairs of a scenario overlap because they all lie inside one small core.
 Other MCSes inside the union of the targets (mixtures of targets) are not accepted: they
 model the user's incomplete information, so the scenarios need no added noise.
 
-For every slot (seed, bin) of a benchmark's oracles.json (the old scenarios stay as they are):
+For every slot (seed, bin) of an instance's scenarios.json (the slots stay; their targets are
+sampled anew):
   1. Sample an MCS M of the instance whose size is in the bin: the complement of a maximal
-     satisfiable set grown greedily in a uniformly random order, as for the old targets M*
-     (a constraint joins the set if it stays satisfiable with the hard constraints).
+     satisfiable set grown greedily in a uniformly random order (a constraint joins the set if
+     it stays satisfiable with the hard constraints).
   2. Grow a core U around M, of at most CORE_SIZE[bin] soft constraints (10, 20, 30 for the
      bins 1-5, 6-10, 11-15). GROWTHS times, grow a maximal satisfiable set in the same way,
      starting from one random constraint c of M, then over the constraints outside M and then
@@ -20,12 +21,13 @@ For every slot (seed, bin) of a benchmark's oracles.json (the old scenarios stay
 A slot that finds no core within SLOT_LIMIT seconds stays unfilled, and the output says so.
 "core_unsat" records whether U is unsatisfiable with the hard constraints; this is not required.
 
-Output, per instance: OUTDIR/<family>/<number>/oracles.json, a list of {"seed", "bin",
+Output, per instance: OUTDIR/<family>/<number>/scenarios.json, a list of {"seed", "bin",
 "grown_from", "core", "targets", "core_unsat", "attempts", "seconds"}, with constraint names
 ("grown_from" is M); an unfilled slot has "core": null and "targets": [].
 
-Usage, with the new oracles next to the old benchmarks:
-  python sample_multi.py benchmarks-latent-mcs WORKERS [family/number[:seed,seed...] ...]
+Usage (with OUTDIR = benchmarks, the scenarios are sampled anew in place; benchmarks/
+scenarios-provenance.json and scenarios-sampling.log describe how they were sampled):
+  python sample_scenarios.py OUTDIR WORKERS [family/number[:seed,seed...] ...]
 """
 import json
 import os
@@ -49,7 +51,7 @@ K = 5
 GROWTHS = 10           # neighbours of M tried per core
 SLOT_LIMIT = 900.0     # s of attempts per slot (an attempt that has started is finished)
 LIST_LIMIT = 60.0      # s for MARCO to find K - 1 other MCSes not below the bin inside a core
-EXACT_LIMIT = 1.0      # s; as the old sampler: a rare slow Exact call goes to OR-Tools
+EXACT_LIMIT = 1.0      # s; a rare slow Exact call goes to OR-Tools
 
 
 class Sat:
@@ -158,7 +160,7 @@ def sample_instance(fam, num, seeds=None):
         if seeds is not None and sc.seed not in seeds:
             continue
         t1 = time.perf_counter()
-        rng = random.Random(f"latent-mcs/{fam}/{num}/{sc.seed}")
+        rng = random.Random(f"latent-mcs/{fam}/{num}/{sc.seed}")     # as when first sampled
         lo, hi = BINS[sc.bin]
         size = CORE_SIZE[sc.bin]
         slot = {"seed": sc.seed, "bin": sc.bin, "grown_from": None, "core": None, "targets": []}
@@ -211,7 +213,7 @@ def main():
             fam, num, out = fut.result()
             d = out_dir / fam / str(num)
             d.mkdir(parents=True, exist_ok=True)
-            with open(d / "oracles.json", "w", encoding="utf-8") as f:
+            with open(d / "scenarios.json", "w", encoding="utf-8") as f:
                 json.dump(out, f, indent=1)
             for o in out:
                 filled[o["bin"]] += o["core"] is not None

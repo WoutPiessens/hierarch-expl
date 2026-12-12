@@ -1,17 +1,18 @@
 """How the primitive constraints move between open, pruned (in the background) and relaxed during
-one run of a hierarchical method: per step, the share of primitive constraints in each state
+one run of a hierarchical strategy: per step, the share of primitive constraints in each state
 (left), and the state of every constraint under its place in the hierarchy (right). A backtrack
 is a white line on the left.
 
 Two parts, so that the figures need only matplotlib and the data file, like plots.py:
-- extract (needs the experiments' Python): replay the trace of a latent-MCS run with the state
-  functions, check every step against its record, and write the state of every constraint after
-  every step to analysis/states/<family>_<instance>_<scenario>.json;
+- extract (needs the experiments' Python): replay the trace of a Hierarch-Greedy or
+  Hierarch-Cautious run of the sweep with the state functions, check every step against its
+  record, and write the state of every constraint after every step to
+  analysis/states/<family>_<instance>_<scenario>.json;
 - plot (needs matplotlib): draw analysis/figures/states_<family>_<instance>_<scenario>.png and .pdf
   from such a file.
 
 Usage, from the experiments folder:
-    python analysis/states.py extract results/latent.jsonl latent-hierarchical/1/nurse/3/19 latent-hierarchical/1/thesis/3/9
+    python analysis/states.py extract results/sweep.jsonl hierarch-greedy/nurse/3/19 hierarch-greedy/thesis/3/9
     python analysis/states.py plot analysis/states/nurse_3_19.json analysis/states/thesis_3_9.json
 """
 import gzip
@@ -20,15 +21,15 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAMES = {"latent-hierarchical": "Hierarch-Greedy", "latent-joint": "Hierarch-Consistent"}
+NAMES = {"hierarch-greedy": "Hierarch-Greedy", "hierarch-cautious": "Hierarch-Cautious"}
 COL = {"O": "#2a78d6", "P": "#eb6834", "R": "#1baf7a"}
 NAME = {"O": "open", "P": "pruned", "R": "relaxed"}
 INK, MUTED, GRID, SURF = "#0b0b0b", "#6f6d66", "#d9d8d1", "#ffffff"
 
 
 def extract(results, keys):
-    sys.path.insert(0, os.getcwd())
-    import ihexp  # noqa: F401  (before cpmpy: the fork's cpmpy)
+    sys.path.insert(0, os.path.dirname(HERE))
+    import ihexp  # noqa: F401  (before cpmpy: the CPMpy of this repository)
     from cpmpy.tools.explain.hierarchical import commit, explore, initial_state, prune
     from ihexp.instance import load_instance
     records = {}

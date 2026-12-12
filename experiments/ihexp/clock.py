@@ -1,4 +1,4 @@
-"""The time limit of a run (design §8: 600 s per run), and the solver.
+"""The time limit of a run (600 s), and the solver.
 
 CPMpy's enumerators (`MARCO`, `HMarco`, `IHMarco`) take a time limit with every call and raise
 `TimeoutError` when it runs out. The methods pass them the time that the run has left, and check
@@ -10,14 +10,14 @@ within the limit. A run that overruns by far more is killed by `run.py`, which k
 import time
 from contextlib import contextmanager
 
-# Exact is both the satisfiability solver and the map solver for every method (design §8).
+# Exact is both the satisfiability solver and the map solver for every method.
 SOLVER = "exact"
 
 
 class Clock:
     """Computation time of one run, with its time limit.
 
-    The simulated user answers instantly (design §8), so the time the code spends simulating
+    The simulated user answers instantly, so the time the code spends simulating
     the user's decisions is excluded, and so is the time spent writing the run's journal: both
     run inside `with clock.paused():`. Runtime, waits and the time limit all count only the
     rest, which is the computation a real user would wait for."""

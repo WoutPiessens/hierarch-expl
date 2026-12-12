@@ -1,19 +1,18 @@
 """Small synthetic instances and brute-force ground truth for the tests."""
 import itertools
-import random
 
 import cpmpy as cp
 from cpmpy.tools.explain.hierarchical import (MCS, MUS, Expl, Hierarchy,
                                               constraint_node_from_dict)
 
-from ihexp.instance import Instance, Scenario
+from ihexp.instance import Instance, make_scenario
 
 
 def make_instance(tree, hard, scenarios=()):
     """Build an Instance from a nested tree: a leaf is (name, constraint), a group is
     (name, [children]); the root is the tree itself.
 
-    `scenarios` is a list of (S, M) pairs of leaf-name lists."""
+    `scenarios` is a list of scenarios, each a list of targets (lists of full leaf names)."""
     constraints = []
 
     def spec(node):
@@ -24,16 +23,12 @@ def make_instance(tree, hard, scenarios=()):
         return {"name": name, "constraints": [len(constraints) - 1], "children": []}
 
     h = Hierarchy(constraint_node_from_dict(spec(tree), constraints))
-    scens = []
-    for i, (S, M) in enumerate(scenarios):
-        S_ids = frozenset(h.by_name[x] for x in S)
-        M_ids = frozenset(h.by_name[x] for x in M)
-        scens.append(Scenario(i, "test", S_ids, M_ids, h.mask_of(S_ids), h.mask_of(M_ids)))
+    scens = [make_scenario(h, i, "test", targets) for i, targets in enumerate(scenarios)]
     return Instance("test", 0, list(hard), h, scens)
 
 
 class Truth:
-    """Brute-force GMUSes and GMCSes of a state (small states only)."""
+    """Brute-force GMUSes and GMCSes of a state, and MCSes (small instances only)."""
 
     def __init__(self, inst):
         self.inst, self.h = inst, inst.hierarchy
@@ -66,12 +61,22 @@ class Truth:
         return {Expl(MUS, s) for s in gmus} | {Expl(MCS, s) for s in gmcs}
 
     def mcses(self):
-        """All MCSes of the whole problem, over the primitive constraints."""
-        leaves = self.h.leaves
-        corr = [frozenset(s) for k in range(len(leaves) + 1)
-                for s in itertools.combinations(leaves, k)
-                if self.sat_leaves(set(leaves) - set(s))]
-        return {s for s in corr if not any(t < s for t in corr)}
+        """All MCSes of the whole problem, over the primitive constraints, smallest first."""
+        leaves = sorted(self.h.leaves)
+        out = []
+        for r in range(1, len(leaves) + 1):
+            for t in map(frozenset, itertools.combinations(leaves, r)):
+                if (self.sat_leaves([c for c in leaves if c not in t])
+                        and not any(m <= t for m in out)):
+                    out.append(t)
+        return out
+
+
+def every_commit_relaxes(steps):
+    """Whether every commit in the step records relaxes at least one primitive constraint
+    (`relaxed` counts the relaxed constraints after each step)."""
+    before = [0] + [s["relaxed"] for s in steps]
+    return all(s["relaxed"] > b for s, b in zip(steps, before) if s["type"] == "commit")
 
 
 def random_instance(rng, n_vars=5, n_leaves=(6, 9), max_depth=3):
@@ -112,22 +117,10 @@ def random_instance(rng, n_vars=5, n_leaves=(6, 9), max_depth=3):
             return inst, truth
 
 
-def random_scenario(rng, inst, truth):
-    """A scenario as in design §3: M* is the complement of an MSS grown greedily in a random
-    order, and S is M* plus |M*| decoys, redrawn until M* is the only MCS inside S."""
+def random_scenario(rng, inst, truth, seed=0):
+    """A scenario with two or three random MCSes of the instance as targets (fewer if it has
+    fewer MCSes)."""
     h = inst.hierarchy
-    order = list(h.leaves)
-    rng.shuffle(order)
-    mss = []
-    for c in order:
-        if truth.sat_leaves(mss + [c]):
-            mss.append(c)
-    M = frozenset(h.leaves) - frozenset(mss)
-    others = [c for c in h.leaves if c not in M]
-    for _ in range(100):
-        decoys = frozenset(rng.sample(others, min(len(M), len(others))))
-        S = M | decoys
-        outside = [c for c in h.leaves if c not in S]
-        if all(not truth.sat_leaves(outside + [m]) for m in M):
-            return Scenario(0, "test", S, M, h.mask_of(S), h.mask_of(M))
-    return Scenario(0, "test", M, M, h.mask_of(M), h.mask_of(M))
+    mcses = truth.mcses()
+    targets = rng.sample(mcses, min(len(mcses), rng.randint(2, 3)))
+    return make_scenario(h, seed, "test", [h.names(t) for t in targets])

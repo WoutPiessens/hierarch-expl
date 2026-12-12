@@ -1,12 +1,12 @@
-"""The hierarchical method with the Hierarch strategy (design §5).
+"""The hierarchical method, with the strategies Hierarch-Greedy and Hierarch-Cautious.
 
 The screen shows the GMUSes and GMCSes of the current state known so far, found in this round or
-carried over (§7). The shown items are the open groups that occur in them.
+carried over. The shown items are the open groups that occur in them.
 
-A *round* of enumeration starts after an explore, a backtrack or a restart. It runs until the
-state's explanations are exhausted, until the Partial cap is reached, or until a commit or
-backtrack ends it. After a commit, the new state's explanations are derived directly, so no
-round is needed. A prune continues the current round in the new state, with the same cap.
+A *round* of enumeration starts after an explore or a backtrack. It runs until the state's
+explanations are exhausted, or until a commit or backtrack ends it. After a commit, the new
+state's explanations are derived directly, so no round is needed. A prune continues the current
+round in the new state.
 
 The user acts on the screen with three *screen steps*, tried in this order:
   1. commit to a shown GMCS that contains a primitive constraint and whose groups are all known
@@ -15,28 +15,25 @@ The user acts on the screen with three *screen steps*, tried in this order:
      round);
   3. otherwise, prune all shown open groups known to be unacceptable, as one step, as soon as a
      shown GMCS avoids them all (the round continues).
-The user tries them *on the fly*, whenever the screen changes. (Q3 replays the path of such a
-run with complete rounds: `replay.py`.)
+The user tries them *on the fly*, whenever the screen changes. (The replays take the path of
+such a run with complete rounds: `replay.py`.)
 
 Once the round has ended and no screen step applies, the user takes the first step that applies:
   1. explore a shown open group that is known to be acceptable;
-  2. continue (Partial only): if the round stopped at the cap, raise the cap by n;
-  3. backtrack, if a commit is in place;
-  4. explore a shown open group whose label is unknown;
-  5. restart from the initial state.
+  2. backtrack, if a commit is in place;
+  3. explore a shown open group whose label is unknown.
 
-Hierarch commits only to a GMCS that contains a primitive constraint (design §13), so every
-commit relaxes at least one constraint. A GMCS made of groups only is never committed to; the
-user explores instead, and commits further down. Hierarch-Premature (`premature=True`) also
-commits to such GMCSes: such a commit relaxes nothing yet, and only prunes the open groups
-outside the GMCS.
+The strategies differ only in the commit step. Hierarch-Greedy commits to any GMCS as above.
+Items of one GMCS can be acceptable through different targets, so a commit can head for a
+*mixture*. Once nothing is open, the user looks at the repair: if it is not a target, no target
+is alive, and she backtracks (step 2 after the round). Hierarch-Cautious commits only to a GMCS
+that one alive target fits as far as she knows: some alive target has a constraint in every item
+of the GMCS, and no other open item is known to hold one of its constraints (that item would go
+to the background). The relaxed constraints then always lie in one alive target.
 
-Three exploratory options make the commit step stricter: `unary_share`, `forced` and
-`no_leftovers` (see the class). The full suite (`suite.py`) runs `unary_share = 0.5` as
-`full-cost-u50`.
-
-The explanations come from CPMpy's IH-Marco or H-Marco (`cpmpy/tools/explain`). Every call gets
-the time the run has left, and the clock is checked after every call (`clock.py`).
+The explanations come from CPMpy's IH-Marco (or H-Marco, in the replays: `cpmpy/tools/explain`).
+Every call gets the time the run has left, and the clock is checked after every call
+(`clock.py`).
 """
 import random
 from functools import partial
@@ -46,42 +43,25 @@ from cpmpy.tools.explain.hierarchical import MCS, MUS, commit, explore, initial_
 
 from .clock import SOLVER
 from .record import Recorder
-from .user import SimulatedUser
+from .user import User, alive_targets
 
 
 class Hierarch:
     """One run of the hierarchical method on one scenario.
 
-    partial:     Partial enumeration (a round stops once `cap` explanations are on screen,
-                 with cap = n, raised by n at every "continue") instead of Full;
-    algorithm:   "ih" (IH-Marco) or "h" (H-Marco);
-    seed:        a string; the user's and the strategy's random streams derive from it;
-    premature:   Hierarch-Premature: also commit to GMCSes made of groups only;
-    cost:        the cost setting of the simulated user (`user.py`);
-    journal:     an open text file for the recorder's journal (`record.py`), or None;
-    unary_share: exploratory: commit only to a GMCS of which at least this share of the groups
-                 is unary (|G| = 1); with 1, every commit relaxes part of M* and none is undone;
-    forced:      exploratory: commit only to a GMCS whose primitive constraints are all forced
-                 (`_forced`), or whose groups are all unary;
-    no_leftovers: exploratory: commit only if no shown group outside the GMCS is known to be
-                 acceptable, since the commit would put it in the background; the user explores
-                 instead (step 1 after the round). Single constraints left outside do not
-                 count: two acceptable alternatives are never both inside one GMCS."""
+    seed:      a string; the strategy's random choices derive from it;
+    cautious:  Hierarch-Cautious instead of Hierarch-Greedy;
+    algorithm: "ih" (IH-Marco) or "h" (H-Marco);
+    journal:   an open text file for the recorder's journal (`record.py`), or None."""
 
-    def __init__(self, inst, scenario, delta, *, partial, algorithm, seed, clock, n=100,
-                 premature=False, journal=None, cost=False, unary_share=0.0, forced=False,
-                 no_leftovers=False):
+    def __init__(self, inst, scenario, *, seed, clock, cautious=False, algorithm="ih",
+                 journal=None):
         self.h = inst.hierarchy
         self.scenario = scenario
-        self.delta = delta
-        self.partial, self.n = partial, n
-        self.premature = premature
-        self.unary_share, self.forced = unary_share, forced
-        self.no_leftovers = no_leftovers
+        self.cautious = cautious
         self.clock = clock
         self.rec = Recorder(self.h, clock, journal)
-        self.user = SimulatedUser(self.h, scenario.S_mask, delta, seed + "/user",
-                                  on_draw=self.rec.draw, cost=cost)
+        self.user = User(self.h, scenario, self._alive, on_judge=self.rec.judge)
         # The strategy's random choices. Candidates are always sorted by name before a random
         # pick, so a choice does not depend on the order in which explanations were found.
         self.rng = random.Random(seed + "/strategy")
@@ -89,17 +69,16 @@ class Hierarch:
                                                               map_solver=SOLVER)
 
         self.state = initial_state(self.h)
-        self.screen = []            # explanations of the current state on screen (Expl)
+        self.screen = []            # explanations of the current state on screen
         self.exhausted = False      # the current state's explanations are all on screen
-        self.cap = None             # Partial: the round stops once this many are on screen
         # One entry per commit in place: (state before it, last explored group then, its GMCS).
         self.stack = []
         # Commits the user backtracked from, as (GMCS, relaxed constraints before the commit).
         # This pair fixes the state after the commit, so such a commit always leads to a dead
-        # end, and the user never makes it again. Dead ends and knowledge survive backtracks
-        # and restarts.
+        # end, and the user never makes it again. Dead ends and knowledge survive backtracks.
         self.dead_ends = set()
         self.last_explored = None   # for the branch rule
+        self._alive_cache = (None, 0)
 
     # -- the main loop --------------------------------------------------------------------
 
@@ -111,7 +90,7 @@ class Hierarch:
             self.clock.check()
             if self._take(self._screen_step):
                 continue
-            if self._round_goes_on():
+            if not self.exhausted:
                 e = self.engine.next(time_limit=self.clock.remaining())
                 self.clock.check()
                 if e is None:
@@ -122,12 +101,10 @@ class Hierarch:
             self._take(self._step_after_round)
 
     def _done(self):
-        """The run is over once nothing is open. Every relaxed constraint is then known to be
-        acceptable, so the run has relaxed an MCS inside S, which is M* (design §5)."""
-        if self.state.open:
-            return False
-        assert self.state.relaxed == self.scenario.M, "the run finished with another repair"
-        return True
+        """The run is over once nothing is open and the user accepts the repair: a target. A
+        repair that is not a target is a mixture: no target is alive then, and the only step
+        that applies is a backtrack (step 2 after the round)."""
+        return not self.state.open and self.state.relaxed in self.scenario.targets
 
     def _take(self, decide):
         """Let the user decide, with the clock paused (the user answers instantly), then take
@@ -144,16 +121,12 @@ class Hierarch:
         self.screen = []
         self._show(shown, "carried")
         self.exhausted = False
-        self.cap = self.n if self.partial else None
 
     def _show(self, explanations, source):
         """Put explanations on screen, and trace them (`source`: found, carried or derived)."""
         for e in explanations:
             self.screen.append(e)
             self.rec.show(e.kind, e.groups, source)
-
-    def _round_goes_on(self):
-        return not self.exhausted and not (self.partial and len(self.screen) >= self.cap)
 
     # -- deciding -------------------------------------------------------------------------
 
@@ -167,84 +140,70 @@ class Hierarch:
         Returns the step to take, or None."""
         label = self.user.label
         shown = self._shown()
-        # Items without a draw in this visit get one. Previously shown items had theirs, so
-        # these are the items that just appeared; items that appear together are judged in
-        # name order (design §4).
+        # Items whose label is unknown are judged: these are the items that just appeared,
+        # and items that appear together are judged in name order.
         self.user.judge(self.h.sorted(shown))
         if self.stack:
-            # Property (design §5): after a commit the user only explores groups known to be
-            # acceptable, so every shown item is judged at first sight.
+            # After a commit the user only explores groups known to be acceptable, so every
+            # shown item is judged at first sight.
             assert all(label(g) is not None for g in shown), "unknown item after a commit"
 
         gmcses = [e.groups for e in self.screen if e.kind == MCS]
-        forced = self._forced() if self.forced else None
 
-        # 1. Commit to a GMCS of known-acceptable groups that contains a primitive constraint
-        #    (under Hierarch-Premature, that changes something), and that is not a known dead
-        #    end. Several may qualify: pick one at random.
+        # 1. Commit to a GMCS of known-acceptable groups that contains a primitive constraint,
+        #    and that is not a known dead end (Hierarch-Cautious: that one alive target fits).
+        #    Several may qualify: pick one at random.
         candidates = [m for m in gmcses
                       if all(label(g) is True for g in m)
-                      and commit_changes_something(self.h, self.state, m)
+                      and any(self.h.is_leaf(g) for g in m)
                       and (m, self.state.relaxed) not in self.dead_ends
-                      and (self.premature or any(self.h.is_leaf(g) for g in m))
-                      and self._strict_enough(m, forced)]
+                      and (not self.cautious or self._fits_one_target(m))]
         if candidates:
             return partial(self._commit, self.rng.choice(sorted(candidates, key=self._key)))
 
         # 2. Backtrack if a shown GMUS consists of known-unacceptable groups only: every repair
-        #    left then relaxes one of them.
+        #    left then relaxes one of them, so no target is alive.
         if any(e.kind == MUS and all(label(g) is False for g in e.groups) for e in self.screen):
-            self._check_gmus_backtrack()
+            assert self.stack and not self._alive(), \
+                "GMUS of unacceptable groups while a target is alive"
             return self._backtrack
 
         # 3. Prune all shown known-unacceptable groups, once a shown GMCS avoids them all: that
-        #    GMCS shows that the prune is allowed (design §2).
+        #    GMCS shows that the prune is allowed.
         bad = frozenset(g for g in shown if label(g) is False)
         if bad and any(not (m & bad) for m in gmcses):
             return partial(self._prune, bad)
         return None
 
-    def _strict_enough(self, gmcs, forced):
-        """The exploratory commit rules (`unary_share`, `forced`, `no_leftovers`); all pass by
-        default."""
-        if self.no_leftovers:
-            label = self.user.label
-            if any(label(g) is True and not self.h.is_leaf(g) for g in self._shown() - gmcs):
-                return False
-        unary = sum(self.h.mask[g].bit_count() == 1 for g in gmcs)
-        if unary < self.unary_share * len(gmcs):
-            return False
-        return (forced is None or unary == len(gmcs)
-                or all(g in forced for g in gmcs if self.h.is_leaf(g)))
+    def _fits_one_target(self, gmcs):
+        """Hierarch-Cautious: some alive target has a constraint in every item of the GMCS,
+        and no open item outside it is known to hold a constraint of that target. What the
+        user knows of an item: the targets below it if she judged it, else those known from
+        the judgements of its descendants."""
+        u = self.user
 
-    def _forced(self):
-        """The forced primitive constraints: those that are the only group not known to be
-        unacceptable in a shown GMUS. While M* is reachable, a forced constraint is in M*: M*
-        breaks every GMUS, and contains no constraint of an unacceptable group."""
-        label = self.user.label
-        out = set()
-        for e in self.screen:
-            if e.kind == MUS:
-                rest = [g for g in e.groups if label(g) is not False]
-                if len(rest) == 1 and self.h.is_leaf(rest[0]):
-                    out.add(rest[0])
-        return out
+        def known(g):
+            return u.below[g] if g in u.below else u.lower.get(g, 0)
+
+        fit = self._alive()
+        for g in gmcs:
+            fit &= known(g)
+        for g in self.state.open - gmcs:
+            fit &= ~known(g)
+        return bool(fit)
 
     def _step_after_round(self):
-        """The step after the round (one always applies: restart is the last resort)."""
+        """The step after the round."""
         label = self.user.label
         explorable = [g for g in self._shown() if not self.h.is_leaf(g)]
         acceptable = [g for g in explorable if label(g) is True]
         if acceptable:
             return partial(self._explore, self._branch(acceptable))
-        if self.partial and not self.exhausted:
-            return self._continue                  # the round stopped at the cap
         if self.stack:
             return self._backtrack
         unknown = [g for g in explorable if label(g) is None]
-        if unknown:
-            return partial(self._explore, self._branch(unknown))
-        return self._restart
+        assert unknown, "no step applies"
+        return partial(self._explore, self._branch(unknown))
 
     def _branch(self, candidates):
         """Branch rule: prefer a group below the most recently explored group; otherwise pick
@@ -265,7 +224,6 @@ class Hierarch:
         new = explore(self.h, self.state, g)
         self._record("explore", [g], new)
         self.state, self.last_explored = new, g
-        self.user.new_visit()
         self._new_round(self._enter(new))
 
     def _commit(self, gmcs):
@@ -273,8 +231,7 @@ class Hierarch:
         self._record("commit", gmcs, new)
         self.stack.append((self.state, self.last_explored, gmcs))
         self.state = new
-        self.user.new_visit()
-        # No round: the new state's explanations follow directly (design §7).
+        # No round: the new state's explanations follow directly.
         self.screen = []
         self._show(self.engine.after_commit(new), "derived")
         self.exhausted = True
@@ -282,32 +239,19 @@ class Hierarch:
     def _backtrack(self):
         """Undo the last commit, together with the prunes and explores after it. The user's
         prunes are never wrong, so they backtrack until their last commit is undone, without
-        stopping in between; this is one backtrack (design §5)."""
-        # Property (design §5): backtracking never loses M*.
-        assert not self._target_reachable(), "backtrack while M* is still reachable"
+        stopping in between; this is one backtrack."""
+        # Backtracking never loses a target.
+        assert not self._alive(), "backtrack while a target is alive"
         before, last_explored, gmcs = self.stack.pop()
         self.dead_ends.add((gmcs, before.relaxed))
         self._record("backtrack", gmcs, before)
         # The most recently explored group is the one recorded for the restored state.
         self.state, self.last_explored = before, last_explored
-        self.user.new_visit()
         self._new_round(self._enter(before))
 
-    def _restart(self):
-        # Property (design §5): when every draw succeeds (δ = 1, or the cost setting), the user
-        # never restarts.
-        assert not self.user.certain, "restart with certain draws"
-        new = initial_state(self.h)
-        self._record("restart", [], new)
-        self.stack.clear()
-        self.state, self.last_explored = new, None
-        self.user.new_visit()
-        self._new_round(self._enter(new))
-
     def _prune(self, groups):
-        """Prune known-unacceptable groups. The visit continues (no new draws), and so does the
-        round, with the same cap; the screen is updated by the carry-over (IH-Marco) or a new
-        round (H-Marco)."""
+        """Prune known-unacceptable groups. The round continues; the screen is updated by the
+        carry-over (IH-Marco) or a new start (H-Marco)."""
         new = prune(self.state, groups)
         self._record("prune", groups, new)
         self.state = new
@@ -315,11 +259,16 @@ class Hierarch:
         self._show(self._enter(new, after_prune=True), "carried")
         self.exhausted = False
 
-    def _continue(self):
-        self._record("continue", [], self.state)
-        self.cap += self.n
-
     # -- bookkeeping ----------------------------------------------------------------------
+
+    def _alive(self):
+        """Bitmask of the targets alive in the current state (`user.py`)."""
+        st = self.state
+        if self._alive_cache[0] is not st:
+            self._alive_cache = (st, alive_targets(self.scenario.target_masks,
+                                                   self.h.mask_of(st.relaxed),
+                                                   self.h.mask_of(st.background)))
+        return self._alive_cache[1]
 
     def _enter(self, state, after_prune=False):
         """The engine's carry-over for a new state, within the time the run has left."""
@@ -334,23 +283,3 @@ class Hierarch:
                       background=count(new_state.background).bit_count(),
                       open_=count(new_state.open).bit_count(),
                       screen_sizes=[len(e.groups) for e in self.screen if e.kind == MCS])
-
-    def _target_reachable(self):
-        """Can the current state still end with relaxed = M*? Exactly when every relaxed
-        constraint is in M* and no constraint of M* is in the background. Used only in
-        assertions: the strategy never reads M* or S."""
-        h, m = self.h, self.scenario.M_mask
-        return (h.mask_of(self.state.relaxed) & ~m) == 0 and (h.mask_of(self.state.background) & m) == 0
-
-    def _check_gmus_backtrack(self):
-        """Property (design §5) of the backtrack on a GMUS of known-unacceptable groups (screen
-        step 2): it needs a constraint of M* in the background, and only a commit can put one
-        there."""
-        assert self.stack and (self.h.mask_of(self.state.background) & self.scenario.M_mask), \
-            "GMUS of unacceptable groups without M* in the background"
-
-
-def commit_changes_something(h, st, gmcs):
-    """A commit must relax or prune at least one group (design §5): it changes nothing only
-    when the GMCS contains every open group and none of them is primitive."""
-    return gmcs != st.open or any(h.is_leaf(v) for v in gmcs)

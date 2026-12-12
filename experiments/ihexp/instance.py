@@ -1,4 +1,4 @@
-"""Benchmark instances and scenarios (design §3).
+"""Benchmark instances and their scenarios.
 
 Each instance lives in `benchmarks/<family>/<number>/`:
 
@@ -7,9 +7,11 @@ Each instance lives in `benchmarks/<family>/<number>/`:
 - `hierarchy.json`: a tree of `{"name", "constraints", "children"}` dicts. Its leaves are the
   soft (primitive) constraints; a leaf lists the indices (into `all`) of the CPMpy constraints
   that together form that one primitive constraint. Inner nodes are *groups*;
-- `oracles.json`: the scenarios, a list of `{"seed", "bin", "S", "M"}` dicts, where `M` is the
-  target MCS M* and `S` the user's hidden set of acceptable constraints (M* plus decoys), both
-  given as full names of leaves.
+- `scenarios.json`: the scenarios, a list of `{"seed", "bin", "grown_from", "core", "targets",
+  ...}` dicts (`sample_scenarios.py`). In a scenario the user accepts any of K = 5 repairs, the
+  *targets*: MCSes of the instance that lie inside one small core, given as lists of full names
+  of leaves, smallest first. `seed` identifies the scenario within its instance, and `bin` is
+  the bin of the size of its smallest target: "<=5", "6-10" or "11-15".
 
 The hierarchy is read into CPMpy's `ConstraintNode` tree and indexed with its `Hierarchy`
 (`cpmpy/tools/explain/hierarchical.py`): nodes are numbered 0..n-1 in depth-first preorder,
@@ -32,13 +34,21 @@ BENCHMARKS = Path(__file__).resolve().parent.parent / "benchmarks"
 
 @dataclass(frozen=True)
 class Scenario:
-    """A target MCS M* and the user's hidden set S of acceptable constraints (design §3)."""
-    seed: int        # the seed with which the scenario was sampled; identifies it within the instance
-    bin: str         # bin of |M*|: "<=5", "6-10" or "11-15"
-    S: frozenset     # leaf ids
-    M: frozenset     # leaf ids of M*
+    """The targets of the user: the repairs she accepts."""
+    seed: int           # identifies the scenario within its instance
+    bin: str            # the bin of the smallest target: "<=5", "6-10" or "11-15"
+    targets: tuple      # frozensets of leaf ids, smallest first
+    target_masks: tuple
+    S: frozenset        # the union of the targets
     S_mask: int
-    M_mask: int
+
+
+def make_scenario(h, seed, bin_, targets):
+    """A scenario from targets given as lists of full names of leaves."""
+    ts = tuple(frozenset(h.by_name[x] for x in t) for t in targets)
+    assert ts and all(h.is_leaf(v) for t in ts for v in t), "no targets, or not leaves"
+    S = frozenset().union(*ts)
+    return Scenario(seed, bin_, ts, tuple(h.mask_of(t) for t in ts), S, h.mask_of(S))
 
 
 @dataclass
@@ -47,7 +57,7 @@ class Instance:
     number: int
     hard: list           # CPMpy constraints
     hierarchy: Hierarchy
-    scenarios: list      # of Scenario, in the order of oracles.json
+    scenarios: list      # of Scenario, in the order of scenarios.json
 
     def scenario(self, seed):
         return next(s for s in self.scenarios if s.seed == seed)
@@ -63,14 +73,9 @@ def load_instance(family, number):
     hard = [all_constraints[i] for i in data["hard"]]
     with open(d / "hierarchy.json", encoding="utf-8") as f:
         h = Hierarchy(constraint_node_from_dict(json.load(f), all_constraints))
-    with open(d / "oracles.json", encoding="utf-8") as f:
-        scenarios = []
-        for spec in json.load(f):
-            S = frozenset(h.by_name[x] for x in spec["S"])
-            M = frozenset(h.by_name[x] for x in spec["M"])
-            assert M <= S and all(h.is_leaf(v) for v in S)
-            scenarios.append(Scenario(spec["seed"], spec["bin"], S, M,
-                                      h.mask_of(S), h.mask_of(M)))
+    with open(d / "scenarios.json", encoding="utf-8") as f:
+        scenarios = [make_scenario(h, spec["seed"], spec["bin"], spec["targets"])
+                     for spec in json.load(f)]
     return Instance(family, int(number), hard, h, scenarios)
 
 
@@ -84,12 +89,14 @@ def list_instances():
 
 
 def load_scenario_index():
-    """(family, number, seed, bin, |M*|) for every scenario, without unpickling constraints."""
+    """(family, number, seed, bin, target sizes) for every scenario, without unpickling
+    constraints."""
     out = []
     for fam, num in list_instances():
-        with open(BENCHMARKS / fam / str(num) / "oracles.json", encoding="utf-8") as f:
+        with open(BENCHMARKS / fam / str(num) / "scenarios.json", encoding="utf-8") as f:
             for spec in json.load(f):
-                out.append((fam, num, spec["seed"], spec["bin"], len(spec["M"])))
+                out.append((fam, num, spec["seed"], spec["bin"],
+                            [len(t) for t in spec["targets"]]))
     return out
 
 
