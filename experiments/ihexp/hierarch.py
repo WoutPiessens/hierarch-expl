@@ -31,8 +31,9 @@ user explores instead, and commits further down. Hierarch-Premature (`premature=
 commits to such GMCSes: such a commit relaxes nothing yet, and only prunes the open groups
 outside the GMCS.
 
-Two exploratory options make the commit step stricter: `unary_share` and `forced` (see the
-class). The full suite (`suite.py`) runs `unary_share = 0.5` as `full-cost-u50`.
+Three exploratory options make the commit step stricter: `unary_share`, `forced` and
+`no_leftovers` (see the class). The full suite (`suite.py`) runs `unary_share = 0.5` as
+`full-cost-u50`.
 
 The explanations come from CPMpy's IH-Marco or H-Marco (`cpmpy/tools/explain`). Every call gets
 the time the run has left, and the clock is checked after every call (`clock.py`).
@@ -61,16 +62,22 @@ class Hierarch:
     unary_share: exploratory: commit only to a GMCS of which at least this share of the groups
                  is unary (|G| = 1); with 1, every commit relaxes part of M* and none is undone;
     forced:      exploratory: commit only to a GMCS whose primitive constraints are all forced
-                 (`_forced`), or whose groups are all unary."""
+                 (`_forced`), or whose groups are all unary;
+    no_leftovers: exploratory: commit only if no shown group outside the GMCS is known to be
+                 acceptable, since the commit would put it in the background; the user explores
+                 instead (step 1 after the round). Single constraints left outside do not
+                 count: two acceptable alternatives are never both inside one GMCS."""
 
     def __init__(self, inst, scenario, delta, *, partial, algorithm, seed, clock, n=100,
-                 premature=False, journal=None, cost=False, unary_share=0.0, forced=False):
+                 premature=False, journal=None, cost=False, unary_share=0.0, forced=False,
+                 no_leftovers=False):
         self.h = inst.hierarchy
         self.scenario = scenario
         self.delta = delta
         self.partial, self.n = partial, n
         self.premature = premature
         self.unary_share, self.forced = unary_share, forced
+        self.no_leftovers = no_leftovers
         self.clock = clock
         self.rec = Recorder(self.h, clock, journal)
         self.user = SimulatedUser(self.h, scenario.S_mask, delta, seed + "/user",
@@ -198,7 +205,12 @@ class Hierarch:
         return None
 
     def _strict_enough(self, gmcs, forced):
-        """The exploratory commit rules (`unary_share`, `forced`); both pass by default."""
+        """The exploratory commit rules (`unary_share`, `forced`, `no_leftovers`); all pass by
+        default."""
+        if self.no_leftovers:
+            label = self.user.label
+            if any(label(g) is True and not self.h.is_leaf(g) for g in self._shown() - gmcs):
+                return False
         unary = sum(self.h.mask[g].bit_count() == 1 for g in gmcs)
         if unary < self.unary_share * len(gmcs):
             return False

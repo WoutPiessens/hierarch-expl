@@ -124,6 +124,8 @@ CONFIGS = {
                              unary_share=1.0),
     "full-cost-forced": dict(method="hierarch", partial=False, algorithm="ih", cost=True,
                              forced=True),
+    "full-cost-noleft": dict(method="hierarch", partial=False, algorithm="ih", cost=True,
+                             no_leftovers=True),
     # Naive MCS enumeration (flat.py), the worst case: one full repair at a time, nothing
     # pruned, no judgements of single constraints; δ plays no role.
     "naive": dict(method="naive"),
@@ -334,7 +336,8 @@ def run_one(key, time_limit=TIME_LIMIT, journal=None, source=None):
                               n=N, premature=options.get("premature", False), journal=journal,
                               cost=options.get("cost", False),
                               unary_share=options.get("unary_share", 0.0),
-                              forced=options.get("forced", False), **extra)
+                              forced=options.get("forced", False),
+                              no_leftovers=options.get("no_leftovers", False), **extra)
         method.run()
         status = "finished"
     except TimeoutError:

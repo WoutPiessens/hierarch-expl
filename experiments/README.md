@@ -25,7 +25,9 @@ Hierarch-Premature
 configurations; run them one at a time with `one`. `flat-cost` and `full-cost` are `flat` and
 `full` with the cost setting of the user (`ihexp/user.py`): every judgement succeeds and costs
 δ^k, with δ ≥ 1 the cost of a level of missing context. `full-cost-u50` is `full-cost` with a
-stricter commit rule: at least half of the groups of the GMCS must be single constraints. The
+stricter commit rule: at least half of the groups of the GMCS must be single constraints.
+`full-cost-noleft` is another one, exploratory: no commit while a shown group outside the GMCS
+is known to be acceptable (the user explores it first). The
 full suite (`suite.py`) runs these three on all 270 scenarios, 810 runs: in the cost setting the
 user's steps do not depend on δ, so one run per scenario gives the cost for every δ. Every run
 has a time limit of 600 s. `naive` is naive MCS enumeration, the worst case (`ihexp/flat.py`):
