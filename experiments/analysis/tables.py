@@ -36,8 +36,8 @@ COLUMNS = [
 NOTE = ("the number of scenarios each method repaired within the time limit, and the mean number "
         "of judgments and steps per scenario; $n$ is the number of scenarios in the group. The "
         "judgments and steps of runs that timed out are included. Judgments are split by the "
-        "item judged: a group or a primitive constraint (a group of size 1 is considered to be a "
-        "primitive constraint). Steps are split by the type of step (see "
+        "item judged: a group or a primitive constraint (a leaf node in the constraint hierarchy "
+        "is considered to be a primitive constraint). Steps are split by the type of step (see "
         "Subsection~\\ref{sec:framework}).")
 BIN_LABELS = {"<=5": "1--5", "6-10": "6--10", "11-15": "11--15"}
 
